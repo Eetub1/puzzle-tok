@@ -12,6 +12,7 @@ import { usePuzzleQueue } from "../hooks/usePuzzleQueue.js"
 import { getStreak, getOwnPuzzles } from "../services/userService.js"
 import { usePreference } from "../hooks/usePreference.js"
 import { getUserProfile } from "../services/userService.js"
+import EvalBar from './chessboard/EvalBar.jsx'
 import Matches from "./Matches.jsx"
 
 const ChessReels = ({ handleLogout, showMessage, user_id }) => {
@@ -189,7 +190,14 @@ const ChessReels = ({ handleLogout, showMessage, user_id }) => {
 				) : (
 					<div className={`other-content${menuOpen === "DailyPuzzle" || menuOpen === "Openings" ? " no-reels-content" : ""}`}>
 						{menuOpen === "DailyPuzzle" && (currentPuzzle ? <PuzzleBoard key={currentPuzzle.fen} ref={boardRef} puzzle={currentPuzzle} onEnded={handleEnded} streak={streak} playerRating={playerRating} /> : <p>Loading puzzle...</p>)}
-						{menuOpen === "Openings" && <ChessBoard ref={boardRef}/>}
+						{menuOpen === "Openings" && (
+							<ChessBoard
+								ref={boardRef}
+								showEvalBar={true}
+								evalScore={0}
+								mateIn={null}
+							/>
+						)}
 						{menuOpen === "YourMatches" && <Matches showMessage={showMessage}/>}
 						{menuOpen === "Profile" && <Profile showMessage={showMessage} handleLogout={handleLogout}/>}
 						{menuOpen === "OwnPuzzles" && <OwnPuzzles boardRef={boardRef} showMessage={showMessage} ownPuzzles={ownPuzzles}></OwnPuzzles>}
