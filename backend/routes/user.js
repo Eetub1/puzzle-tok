@@ -276,31 +276,59 @@ userRouter.post("/resend-verification", async (req, res) => {
 
 
 userRouter.post("/own-puzzles", async (req, res) => {
-    const id = req.user.id
-    const { puzzles } = req.body ?? {}
+    const { puzzles, analyzedGames } = req.body ?? {}
+
+    if (!Array.isArray(analyzedGames)) {
+        return res.status(400).json({ error: "Analyzed games must be arrays" })
+    }
 
     if (!Array.isArray(puzzles)) {
-        return res.status(400).json({ error: "Puzzles must be an array" })
+        return res.status(400).json({ error: "Puzzles must be arrays" })
     }
-
-    if (puzzles.length === 0) {
-        return res.json({ message: "No puzzles found from game" })
-    }
-
 
     try {
         for (const puzzle of puzzles) {
             await pool.query(
                 `INSERT INTO own_puzzles (user_id, source, game_id, move_count, fen, last_move, best_move, played_move)
-                VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
-                ON CONFLICT DO NOTHING`, // if there already exists a puzzle from same game and moveCount, dont raise error
+                 VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+                 ON CONFLICT DO NOTHING`, // if there already exists a puzzle from same game and moveCount, dont raise error
                 [req.user.id, puzzle.source, puzzle.gameId, puzzle.moveCount, puzzle.fen, puzzle.lastMove, puzzle.bestMove, puzzle.playedMove],
+            )
+        }
+
+        for (const game of analyzedGames) {
+            await pool.query(
+                `INSERT INTO analyzed_games (user_id, source, game_id)
+                 VALUES ($1, $2, $3)
+                 ON CONFLICT DO NOTHING`,
+                [req.user.id, game.source, game.gameId],
             )
         }
 
         return res.json({ message: "Puzzles added to the database. You can find these puzzles on the puzzles page" })
     } catch (error) {
         console.error("Error while trying to add own puzzles to database:", error)
+        return res.status(500).json({ error: "Internal server error" })
+    }
+})
+
+userRouter.get("/analyzed-games", async (req, res) => {
+    try {
+        const result = await pool.query(
+            `SELECT source, game_id
+             FROM analyzed_games
+             WHERE user_id = $1`,
+            [req.user.id],
+        )
+
+        const games = result.rows.map(row => ({
+            source: row.source,
+            gameId: row.game_id,
+        }))
+
+        return res.json(games)
+    } catch (error) {
+        console.error("Error retrieving analyzed games:", error)
         return res.status(500).json({ error: "Internal server error" })
     }
 })

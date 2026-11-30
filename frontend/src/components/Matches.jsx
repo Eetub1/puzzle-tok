@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react"
 import "./Matches.css"
 import { Card, Button } from "react-bootstrap"
-import { getUserGames, getUserProfile, saveOwnPuzzles } from "../services/userService.js"
+import { getUserGames, getUserProfile, saveOwnPuzzles, getAnalyzedGames } from "../services/userService.js"
 import { generatePuzzles } from "../utils/puzzleGenerator.js"
 
 const GAMES_PER_SITE = 25
@@ -114,16 +114,33 @@ const Matches = ({ showMessage }) => {
 
 
 	const handleGeneratePuzzles = async () => {
-		if (processedMatches.length === 0) {
+		if (filteredMatches.length === 0) {
 			showMessage("No matches available to generate puzzles from.", true)
 			return
 		}
 
 		setGeneratingPuzzles(true)
 		try {
-			const puzzles = await generatePuzzles(processedMatches)
+
+			const analyzedGames = await getAnalyzedGames()
+			const analyzedGamesSet = new Set(analyzedGames.map(game => game.gameId))
+			const newMatches = filteredMatches.filter(match => !analyzedGamesSet.has(`${match.id}`))
+
+			if (newMatches.length === 0) {
+				showMessage("All of these games have already been analyzed.")
+				return
+			}
+
+			const puzzles = await generatePuzzles(newMatches)
 			console.log("Puzzles", puzzles)
-			await saveOwnPuzzles(puzzles)
+
+			showMessage(`Generated ${puzzles.length} puzzles from ${newMatches.length} games. You can find these puzzles on the puzzles page.`)
+
+			// also save the analyzed games so we don't analyze them again
+			await saveOwnPuzzles(
+				puzzles,
+				newMatches.map(match => ({ source: match.source, gameId: match.id })),
+			)
 		} catch (error) {
 			showMessage(error.message, true)
 		} finally {
@@ -144,17 +161,18 @@ const Matches = ({ showMessage }) => {
 
 			<div id="matches-section">
 				<div id="filter-options">
-					<button className="btn" onClick={() => setFilter("all")}>All</button>
-					<button className="btn" onClick={() => setFilter("rapid")}>Rapid</button>
-					<button className="btn" onClick={() => setFilter("blitz")}>Blitz</button>
-					<button className="btn" onClick={() => setFilter("bullet")}>Bullet</button>
-					<button className="btn" onClick={() => setFilter("lichess")}>Lichess</button>
-					<button className="btn" onClick={() => setFilter("chesscom")}>Chess.com</button>
+					<button className="matches-btn" onClick={() => setFilter("all")}>All</button>
+					<button className="matches-btn" onClick={() => setFilter("rapid")}>Rapid</button>
+					<button className="matches-btn" onClick={() => setFilter("blitz")}>Blitz</button>
+					<button className="matches-btn" onClick={() => setFilter("bullet")}>Bullet</button>
+					<button className="matches-btn" onClick={() => setFilter("lichess")}>Lichess</button>
+					<button className="matches-btn" onClick={() => setFilter("chesscom")}>Chess.com</button>
 				</div>
 
-				<div id="generate-puzzles-section">
-					{generatingPuzzles ? <div>Generating puzzles...</div> : <Button onClick={handleGeneratePuzzles}>Generate puzzles</Button>}
-				</div>
+				{filteredMatches.length !== 0 &&
+					<div id="generate-puzzles-section">
+						{generatingPuzzles ? <div>Generating puzzles...</div> : <Button onClick={handleGeneratePuzzles}>Generate puzzles from {filter}</Button>}
+					</div>}
 
 				{renderMatches(filteredMatches)}
 			</div>

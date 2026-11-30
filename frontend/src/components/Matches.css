@@ -46,3 +46,28 @@
     justify-content: space-between;
     margin-left: 10px;
 }
+
+#filter-options {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.matches-btn {
+    background: transparent;
+    border: 1px solid white;
+    color: white;
+    border-radius: 5px;
+    padding: 6px 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.matches-btn:hover {
+    background: white;
+    color: #10140f;
+}

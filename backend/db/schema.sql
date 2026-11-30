@@ -30,6 +30,15 @@ CREATE TABLE own_puzzles (
     UNIQUE (user_id, game_id, move_count)
 );
 
+CREATE TABLE analyzed_games (
+    user_id     bigint      NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    source      text        NOT NULL,
+    game_id     text        NOT NULL,
+    analyzed_at timestamptz NOT NULL DEFAULT now(),
+
+    PRIMARY KEY (user_id, source, game_id)
+);
+
 /* connects two people as friends */
 CREATE TABLE friend_relations (
     id       bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
