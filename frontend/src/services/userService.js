@@ -138,19 +138,37 @@ const deleteComment = async commentId => {
 }
 
 
-const saveOwnPuzzles = async puzzles => {
-	const response = await fetch(`/api/user/own-puzzles`, {
-		method: "POST",
-		headers: {
-			"Authorization": `Bearer ${getToken()}`,
-			"Content-Type": "application/json" },
-		body: JSON.stringify({ puzzles })
+const getAnalyzedGames = async () => {
+	const response = await fetch("/api/user/analyzed-games", {
+		headers: { "Authorization": `Bearer ${getToken()}` },
 	})
-
 	const data = await response.json()
 
+	isTokenValid(response.status)
+
 	if (!response.ok) {
-		throw new Error(`Couldn't save own puzzles: ${data.error}`)
+		throw new Error(`Couldn't get analyzed games: ${data.error}`)
+	}
+
+	return data
+}
+
+
+const saveOwnPuzzles = async (puzzles, analyzedGames) => {
+	const response = await fetch("/api/user/own-puzzles", {
+		method: "POST",
+		headers: {
+			"Content-Type": "application/json",
+			"Authorization": `Bearer ${getToken()}`,
+		},
+		body: JSON.stringify({ puzzles, analyzedGames }),
+	})
+	const data = await response.json()
+
+	isTokenValid(response.status)
+
+	if (!response.ok) {
+		throw new Error(`Couldn't save puzzles: ${data.error}`)
 	}
 
 	return data
@@ -166,5 +184,6 @@ export {
 	getComments,
 	postComment,
 	deleteComment,
-	saveOwnPuzzles
+	saveOwnPuzzles,
+	getAnalyzedGames,
 }
