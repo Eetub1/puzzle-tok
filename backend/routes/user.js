@@ -275,6 +275,35 @@ userRouter.post("/resend-verification", async (req, res) => {
 })
 
 
+userRouter.get("/own-puzzles", async (req, res) => {
+    const userId = req.user.id
+
+    try {
+        const result = await pool.query(`
+            SELECT *
+            FROM own_puzzles
+            WHERE user_id = $1
+            ORDER BY created_at DESC`,
+            [userId]
+        )
+
+        return res.json(result.rows.map(row => ({
+            id: row.id,
+            fen: row.fen,
+            lastMove: row.last_move,
+            moves: row.best_move,
+            playedMove: row.played_move,
+            gameId: row.game_id,
+            source: row.source,
+            createdAt: row.created_at,
+        })))
+    } catch (error) {
+        console.error("Error while trying to fetch own puzzles:", error)
+        return res.status(500).json({ error: "Internal server error" })
+    }
+})
+
+
 userRouter.post("/own-puzzles", async (req, res) => {
     const { puzzles, analyzedGames } = req.body ?? {}
 
