@@ -7,7 +7,6 @@ import Preferences from "./Preferences.jsx"
 import Comments from "./Comments.jsx"
 import OwnPuzzles from "./chessboard/OwnPuzzles.jsx"
 import "./css/ChessReels.css"
-import { useNavigate } from "react-router-dom"
 import { usePuzzleReels } from "../hooks/usePuzzleReels.js"
 import { usePuzzleQueue } from "../hooks/usePuzzleQueue.js"
 import { getStreak, getOwnPuzzles } from "../services/userService.js"
@@ -28,33 +27,6 @@ const ChessReels = ({ handleLogout, showMessage, user_id }) => {
 	const [pressedPref, setPressedPref] = useState(false)
 
 	const boardRef = useRef(null)
-
-	// Mobile swipe handling
-const touchStartY = useRef(null)
-
-	const handleTouchStart = (e) => {
-		// Ignore touches starting inside the board so piece dragging still works normally
-		if (e.target.closest('.board-wrapper')) {
-			touchStartY.current = null
-			return
-		}
-		touchStartY.current = e.touches[0].clientY
-	}
-
-	const handleTouchEnd = (e) => {
-		if (touchStartY.current === null) return
-		const deltaY = touchStartY.current - e.changedTouches[0].clientY
-		touchStartY.current = null
-
-		// Threshold of 50px to register a swipe
-		if (Math.abs(deltaY) > 50) {
-			if (deltaY > 0) {
-				goNext() // Swiped up -> next puzzle
-			} else {
-				goPrev() // Swiped down -> previous puzzle
-			}
-		}
-	}
 
 	// Functions to handle navigate between puzzle and saving puzzle state
 	function handleNextPuzzle() {
@@ -91,8 +63,6 @@ const touchStartY = useRef(null)
 	const [commentsFen, setCommentsFen] = useState(null)
 	const puzzleCleared = clearedFen !== null && clearedFen === currentPuzzle?.fen
 	const commentsOpen = puzzleCleared && commentsFen === currentPuzzle?.fen
-
-	const navigate = useNavigate()
 
 	const {
 		isPuzzlesMenu,
@@ -186,23 +156,17 @@ const touchStartY = useRef(null)
 
 			<div className="content-row">
 
-				{menuOpen === "Puzzles" && <div className="filter-buttons">
+				{menuOpen === "Puzzles" && <div className="puzzles-left-buttons-container">
+					<button onClick={() => setPressedPref(!pressedPref)} className="pref-btn">Filter puzzles</button>
 					{pressedPref === true && <Preferences user_id={user_id} difficulty={difficulty}
 						color={color} setDifficulty={setDifficulty} setColor={setColor}
 						failed={failed} setFailed={setFailed} theme={theme} setTheme={setTheme} opening={opening} setOpening={setOpening} showMessage={showMessage}/>}
-				</div>}
 
-				{menuOpen === "Puzzles" && <div>
 					<button onClick={handleOwnPuzzlesClick} className="own-puzzles-btn">Your Puzzles</button>
 				</div>}
 
 				{isPuzzlesMenu ? (
-					<div
-					className="reels-container"
-					onWheel={handleWheel}
-					onTouchStart={handleTouchStart}
-					onTouchEnd={handleTouchEnd}
-					>
+					<div className="reels-container" onWheel={handleWheel}>
 						<div
 							className={`reels-slides${transition ? " reels-slides-animated" : ""}`}
 							style={{ transform: `translateY(-${slideIndex * 100}%)` }}

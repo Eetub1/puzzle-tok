@@ -356,3 +356,8 @@ body,
     font-size: 14px;
   }
 }
+
+.puzzles-left-buttons-container {
+  display: flex;
+  flex-direction: column;
+}
