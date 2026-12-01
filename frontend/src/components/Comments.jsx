@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { getComments, postComment, deleteComment } from "../services/userService.js"
-import "./Comments.css"
+import "./css/Comments.css"
 
 const MAX_LENGTH = 200
 

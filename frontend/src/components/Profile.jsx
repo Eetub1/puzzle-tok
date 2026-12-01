@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { Card, Button } from "react-bootstrap"
-import "./Profile.css"
+import "./css/Profile.css"
 import { updateUserChessAccounts, getUserProfile } from "../services/userService"
 import { resendEmailVerification } from "../services/userService"
 import { searchUsers, sendFriendRequest, cancelInvite, getReceivedInvites, getFriends, acceptFriendInvite, declineFriendInvite } from "../services/friendService"
