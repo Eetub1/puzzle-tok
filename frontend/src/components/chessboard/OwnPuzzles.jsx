@@ -1,5 +1,6 @@
 import { useState } from "react"
-import PuzzleBoard from "./chessboard/PuzzleBoard.jsx"
+import './css/OwnPuzzles.css'
+import PuzzleBoard from "./PuzzleBoard.jsx"
 
 const OwnPuzzles = ({ boardRef, showMessage, puzzles }) => {
 	const [index, setIndex] = useState(0)
@@ -9,15 +10,17 @@ const OwnPuzzles = ({ boardRef, showMessage, puzzles }) => {
 	}
 
 	const puzzle = puzzles[index]
+	const ownPuzzleInfoText = `Puzzle ${index + 1} / ${puzzles.length}`
 
 	return (
-		<div>
-			<p>{puzzles.length} own puzzles</p>
+		<div id="own-puzzleboard">
 
 			<PuzzleBoard
+				key={`own-${puzzle.id}`}
 				ref={boardRef}
 				puzzle={puzzle}
-			/>
+				isOwnPuzzle={true}
+				ownPuzzleInfoText={ownPuzzleInfoText}/>
 
 			<button onClick={() => setIndex(index - 1)} disabled={index === 0}>Previous</button>
 			<button onClick={() => setIndex(index + 1)} disabled={index === puzzles.length - 1}>Next</button>

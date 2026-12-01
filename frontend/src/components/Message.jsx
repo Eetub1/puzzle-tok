@@ -1,4 +1,4 @@
-import "./Message.css"
+import "./css/Message.css"
 
 const Message = ({ data }) => {
 	return (

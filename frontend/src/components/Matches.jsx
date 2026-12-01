@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react"
-import "./Matches.css"
+import "./css/Matches.css"
 import { Card, Button } from "react-bootstrap"
 import { getUserGames, getUserProfile, saveOwnPuzzles, getAnalyzedGames } from "../services/userService.js"
 import { generatePuzzles } from "../utils/puzzleGenerator.js"
@@ -134,7 +134,7 @@ const Matches = ({ showMessage }) => {
 			const puzzles = await generatePuzzles(newMatches)
 			console.log("Puzzles", puzzles)
 
-			showMessage(`Generated ${puzzles.length} puzzles from ${newMatches.length} games. You can find these puzzles on the puzzles page.`)
+			showMessage(`Generated ${puzzles.length} puzzles from ${newMatches.length} games. You can find these on the puzzles page.`)
 
 			// also save the analyzed games so we don't analyze them again
 			await saveOwnPuzzles(
