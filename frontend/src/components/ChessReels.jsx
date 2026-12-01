@@ -5,16 +5,17 @@ import ChessBoard from "./chessboard/ChessBoard.jsx"
 import Profile from "./Profile.jsx"
 import Preferences from "./Preferences.jsx"
 import Comments from "./Comments.jsx"
+import OwnPuzzles from "./OwnPuzzles.jsx"
 import "./ChessReels.css"
 import { useNavigate } from "react-router-dom"
 import { usePuzzleReels } from "../hooks/usePuzzleReels.js"
 import { usePuzzleQueue } from "../hooks/usePuzzleQueue.js"
-import { getStreak } from "../services/userService.js"
+import { getStreak, getOwnPuzzles } from "../services/userService.js"
 import { usePreference } from "../hooks/usePreference.js"
 import { getUserProfile } from "../services/userService.js"
 import Matches from "./Matches.jsx"
 
-const ChessReels = ({ handleLogout, showMessage, setMessage, user_id }) => {
+const ChessReels = ({ handleLogout, showMessage, user_id }) => {
 	const [menuOpen, setMenuOpen] = useState("DailyPuzzle")
 	const {difficulty, color, failed, theme, opening, setDifficulty, setColor, setFailed, setTheme, setOpening} = usePreference()
 	const puzzleQueue = usePuzzleQueue({menuOpen, difficulty, color, failed, theme, opening, user_id})
@@ -113,6 +114,11 @@ const touchStartY = useRef(null)
 		setMenuOpen(clickedOption)
 
 		switch (clickedOption) {
+			case "OwnPuzzles":
+				setShowBottomBar(true)
+				setShowScrollControls(false)
+				setShowMoveControls(true)
+				break
 			case "YourMatches":
 				setShowBottomBar(false)
 				setShowScrollControls(false)
@@ -145,6 +151,24 @@ const touchStartY = useRef(null)
 		}
 	}
 
+	const [ownPuzzles, setOwnPuzzles] = useState(null)
+	const handleOwnPuzzlesClick = async () => {
+		try {
+			const data = await getOwnPuzzles()
+
+			if (data.length === 0) {
+				showMessage("No puzzles yet. Generate them from your games on the Your Matches page.")
+				return
+			}
+
+			setOwnPuzzles(data)
+		} catch (error) {
+			showMessage(error.message, true)
+		}
+		setMenuOpen("OwnPuzzles")
+	}
+
+
 	return (
 		<div className="chess-reels">
 			<div className="top-bar">
@@ -166,6 +190,10 @@ const touchStartY = useRef(null)
 					{pressedPref === true && <Preferences user_id={user_id} difficulty={difficulty}
 						color={color} setDifficulty={setDifficulty} setColor={setColor}
 						failed={failed} setFailed={setFailed} theme={theme} setTheme={setTheme} opening={opening} setOpening={setOpening} showMessage={showMessage}/>}
+				</div>}
+
+				{menuOpen === "Puzzles" && <div>
+					<button onClick={handleOwnPuzzlesClick} className="own-puzzles-btn">Your Puzzles</button>
 				</div>}
 
 				{isPuzzlesMenu ? (
@@ -200,6 +228,7 @@ const touchStartY = useRef(null)
 						{menuOpen === "Openings" && <ChessBoard ref={boardRef}/>}
 						{menuOpen === "YourMatches" && <Matches showMessage={showMessage}/>}
 						{menuOpen === "Profile" && <Profile showMessage={showMessage} handleLogout={handleLogout}/>}
+						{menuOpen === "OwnPuzzles" && <OwnPuzzles boardRef={boardRef} showMessage={showMessage} puzzles={ownPuzzles}></OwnPuzzles>}
 					</div>
 				)}
 

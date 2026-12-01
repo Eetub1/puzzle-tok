@@ -175,6 +175,23 @@ const saveOwnPuzzles = async (puzzles, analyzedGames) => {
 }
 
 
+const getOwnPuzzles = async () => {
+	const response = await fetch("/api/user/own-puzzles", {
+		method: "GET",
+		headers: {"Authorization": `Bearer ${getToken()}`,},
+	})
+	const data = await response.json()
+
+	isTokenValid(response.status)
+
+	if (!response.ok) {
+		throw new Error(`Couldn't fetch own puzzles: ${data.error}`)
+	}
+
+	return data
+}
+
+
 export {
 	updateUserChessAccounts,
 	getUserProfile,
@@ -186,4 +203,5 @@ export {
 	deleteComment,
 	saveOwnPuzzles,
 	getAnalyzedGames,
+	getOwnPuzzles
 }
