@@ -221,3 +221,8 @@ body,
   background: var(--accent);
   color: #10140f;
 }
+
+.puzzles-left-buttons-container {
+  display: flex;
+  flex-direction: column;
+}

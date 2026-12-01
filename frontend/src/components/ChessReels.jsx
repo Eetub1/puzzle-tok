@@ -157,14 +157,12 @@ const ChessReels = ({ handleLogout, showMessage, user_id }) => {
 
 			<div className="content-row">
 
-				{menuOpen === "Puzzles" && <div className="filter-buttons">
+				{menuOpen === "Puzzles" && <div className="puzzles-left-buttons-container">
 					<button onClick={() => setPressedPref(!pressedPref)} className="pref-btn">Filter puzzles</button>
 					{pressedPref === true && <Preferences user_id={user_id} difficulty={difficulty}
 						color={color} setDifficulty={setDifficulty} setColor={setColor}
 						failed={failed} setFailed={setFailed} theme={theme} setTheme={setTheme} opening={opening} setOpening={setOpening} showMessage={showMessage}/>}
-				</div>}
 
-				{menuOpen === "Puzzles" && <div>
 					<button onClick={handleOwnPuzzlesClick} className="own-puzzles-btn">Your Puzzles</button>
 				</div>}
 
