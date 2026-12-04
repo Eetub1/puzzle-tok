@@ -1,3 +1,15 @@
 #own-puzzleboard {
     width: 100%;
 }
+
+#own-puzzleboard-buttons {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+#own-puzzleboard-buttons > button {
+    border: 1px solid white;
+    color: white;
+    background-color: black;
+}

@@ -134,6 +134,26 @@ const Matches = ({ showMessage }) => {
 			const puzzles = await generatePuzzles(newMatches)
 			console.log("Puzzles", puzzles)
 
+			// create a mapping gameId -> how many puzzles from that game
+			const mapping = {}
+			for (const puzzle of puzzles) {
+				if (!Object.hasOwn(mapping, puzzle.gameId)) {
+					mapping[puzzle.gameId] = 0
+				}
+				mapping[puzzle.gameId] += 1
+			}
+
+			// add how many puzzles were generated from each match
+			const modifiedMatches = matches.map(match => {
+				if (Object.hasOwn(mapping, match.id)) {
+					return {...match, puzzleCount: mapping[match.id]}
+				}
+				return match
+			})
+
+			localStorage.setItem("userGames", JSON.stringify(modifiedMatches))
+			setMatches(modifiedMatches)
+
 			showMessage(`Generated ${puzzles.length} puzzles from ${newMatches.length} games. You can find these on the puzzles page.`)
 
 			// also save the analyzed games so we don't analyze them again
@@ -205,6 +225,7 @@ const renderMatch = match => {
 					</div>
 					<span>{match.source}</span>
 					<span> {match.played}</span>
+					{match.puzzleCount !== undefined && <span> | {match.puzzleCount} puzzles</span>}
 				</div>
 				<a href={match.url} target="_blank" rel="noopener noreferrer">link</a>
 			</div>
