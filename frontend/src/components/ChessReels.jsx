@@ -90,7 +90,7 @@ const ChessReels = ({ handleLogout, showMessage, user_id }) => {
 			case "OwnPuzzles":
 				setShowBottomBar(true)
 				setShowScrollControls(false)
-				setShowMoveControls(true)
+				setShowMoveControls(false)
 				break
 			case "YourMatches":
 				setShowBottomBar(false)
@@ -134,11 +134,11 @@ const ChessReels = ({ handleLogout, showMessage, user_id }) => {
 				return
 			}
 
+			handleMenuClick("OwnPuzzles")
 			setOwnPuzzles(data)
 		} catch (error) {
 			showMessage(error.message, true)
 		}
-		setMenuOpen("OwnPuzzles")
 	}
 
 
@@ -193,7 +193,7 @@ const ChessReels = ({ handleLogout, showMessage, user_id }) => {
 						{menuOpen === "Openings" && <ChessBoard ref={boardRef}/>}
 						{menuOpen === "YourMatches" && <Matches showMessage={showMessage}/>}
 						{menuOpen === "Profile" && <Profile showMessage={showMessage} handleLogout={handleLogout}/>}
-						{menuOpen === "OwnPuzzles" && <OwnPuzzles boardRef={boardRef} showMessage={showMessage} puzzles={ownPuzzles}></OwnPuzzles>}
+						{menuOpen === "OwnPuzzles" && <OwnPuzzles boardRef={boardRef} showMessage={showMessage} ownPuzzles={ownPuzzles}></OwnPuzzles>}
 					</div>
 				)}
 
