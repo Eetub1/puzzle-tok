@@ -7,6 +7,7 @@ import Preferences from "./Preferences.jsx"
 import Comments from "./Comments.jsx"
 import OwnPuzzles from "./chessboard/OwnPuzzles.jsx"
 import "./css/ChessReels.css"
+import FriendBar from "./FriendBar.jsx"
 import { usePuzzleReels } from "../hooks/usePuzzleReels.js"
 import { usePuzzleQueue } from "../hooks/usePuzzleQueue.js"
 import { getStreak, getOwnPuzzles } from "../services/userService.js"
@@ -24,6 +25,12 @@ const ChessReels = ({ handleLogout, showMessage, user_id }) => {
 	const [showScrollControls, setShowScrollControls] = useState(false)
 	const [showMoveControls, setShowMoveControls] = useState(true)
 	const [playerRating, setPlayerRating] = useState(null)
+	const [showFriendBar, setshowFriendBar] = useState(false)
+
+	const handleFriendPress = () => {
+		setshowFriendBar(!showFriendBar)
+		console.log('show friend:', showFriendBar)
+	}
 
 	const [pressedPref, setPressedPref] = useState(false)
 
@@ -210,6 +217,12 @@ const ChessReels = ({ handleLogout, showMessage, user_id }) => {
 					</aside>
 				)}
 
+				{isPuzzlesMenu && puzzleCleared && showFriendBar && (
+					<aside className="friends-panel">
+						<FriendBar puzzleId={currentPuzzle.puzzle?.id ?? currentPuzzle.id} showMessage={showMessage}/>
+					</aside>
+				)}
+
 				{showScrollControls && <div className="scroll-controls">
 					<button onClick={() => goPrev()} aria-label="Previous puzzle">▲</button>
 					<button onClick={() => goNext()} aria-label="Next puzzle">▼</button>
@@ -222,7 +235,10 @@ const ChessReels = ({ handleLogout, showMessage, user_id }) => {
 					<button onClick={() => boardRef.current?.giveHint()} className="hint-btn">Hint</button>
 					<button onClick={() => boardRef.current?.giveSolution()} className="solution-btn">Solution</button>
 					{isPuzzlesMenu && puzzleCleared && (
-						<button onClick={() => setCommentsFen(commentsOpen ? null : currentPuzzle.fen)} className="comments-btn">💬 Comments</button>
+						<>
+							<button onClick={() => setCommentsFen(commentsOpen ? null : currentPuzzle.fen)} className="comments-btn">💬 Comments</button>
+							<button onClick={handleFriendPress} className="friends-btn">✉️ Send to Friend</button>
+						</>
 					)}
 				</div>}
 
