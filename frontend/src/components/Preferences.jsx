@@ -72,11 +72,11 @@ const Preferences = ({user_id, difficulty, color, failed, theme, opening, setDif
 
 	const comp_map = {
 		'Theme':
-		<div>
+		<div className="theme-container">
 			<input type="text" value={themeText} onChange={handleThemeSearch} className="theme-input"/>
 			<br></br>
 
-			{relevantThemes.length > 0 && themeText.length > 2 ?
+			{relevantThemes.length > 0 && themeText.length > 0 ?
 				relevantThemes.map(theme => (
 					<div key={theme} className="search-row"> {theme}
 						<Button onClick={() => handleThemeSelect(theme)} className="search-button">Choose</Button>
@@ -88,11 +88,11 @@ const Preferences = ({user_id, difficulty, color, failed, theme, opening, setDif
 		</div>,
 
 		'Opening':
-		<div>
+		<div className="opening-container">
 			<input type="text" value={openingText} onChange={handleOpeningSearch} className="opening-input"></input>
 			<br></br>
 
-			{relevantOpenings.length > 0 && openingText.length > 3 ?
+			{relevantOpenings.length > 0 && openingText.length > 0 ?
 				relevantOpenings.map(opening => (
 					<div key={opening} className="search-row"> {opening}
 						<Button onClick={() => handleOpeningSelect(opening)} className="search-button">Choose</Button>
@@ -138,14 +138,14 @@ const Preferences = ({user_id, difficulty, color, failed, theme, opening, setDif
 					<label className="labelling" >Failed </label>
 					<select className="selection" id="failed"
 						value={failed} onChange={(event) => setFailed(event.target.value)}>
-						<option value="normal">Normal</option>
-						<option value="failed">Failed</option>
+						<option value="normal">Include</option>
+						<option value="failed">Exclude</option>
 					</select>
 					<br></br>
 				</div>
 
 				<div className="filter-row">
-					<label className="labelling" >Angle </label>
+					<label className="labelling" >Theme / Opening </label>
 					<select className="selection" id="theme"
 						value={pressed} onChange={handlePressed}>
 						<option value="Theme">Theme</option>
