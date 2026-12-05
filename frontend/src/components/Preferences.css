@@ -1,5 +1,11 @@
 /*Preferences css*/
 
+.theme-container,
+.opening-container {
+    max-height: 65vh;
+    overflow: scroll;
+}
+
 .theme-input,
 .opening-input,
 .color-selection {

@@ -14,7 +14,7 @@ import { usePreference } from "../hooks/usePreference.js"
 import { getUserProfile } from "../services/userService.js"
 import Matches from "./Matches.jsx"
 
-const ChessReels = ({ handleLogout, showMessage, setMessage, user_id }) => {
+const ChessReels = ({ handleLogout, showMessage, user_id }) => {
 	const [menuOpen, setMenuOpen] = useState("DailyPuzzle")
 	const {difficulty, color, failed, theme, opening, setDifficulty, setColor, setFailed, setTheme, setOpening} = usePreference()
 	const puzzleQueue = usePuzzleQueue({menuOpen, difficulty, color, failed, theme, opening, user_id})
@@ -134,7 +134,7 @@ const ChessReels = ({ handleLogout, showMessage, setMessage, user_id }) => {
 			<div className="content-row">
 
 				{menuOpen === "Puzzles" && <div className="filter-buttons">
-					<button onClick={() => setPressedPref(!pressedPref)} className="pref-btn">Filter puzzles</button>
+					<button onClick={() => setPressedPref(!pressedPref)} className="pref-btn"> 三  Filters </button>
 					{pressedPref === true && <Preferences user_id={user_id} difficulty={difficulty}
 						color={color} setDifficulty={setDifficulty} setColor={setColor}
 						failed={failed} setFailed={setFailed} theme={theme} setTheme={setTheme} opening={opening} setOpening={setOpening} showMessage={showMessage}/>}
