@@ -29,7 +29,7 @@ const ChessReels = ({ handleLogout, showMessage, user_id }) => {
 
 	const handleFriendPress = () => {
 		setshowFriendBar(!showFriendBar)
-		console.log('show friend:', showFriendBar)
+		//console.log('show friend:', showFriendBar)
 	}
 
 	const [pressedPref, setPressedPref] = useState(false)
@@ -219,7 +219,7 @@ const ChessReels = ({ handleLogout, showMessage, user_id }) => {
 
 				{isPuzzlesMenu && puzzleCleared && showFriendBar && (
 					<aside className="friends-panel">
-						<FriendBar puzzleId={currentPuzzle.puzzle?.id ?? currentPuzzle.id} showMessage={showMessage}/>
+						<FriendBar user_id={user_id} puzzle_id={currentPuzzle.puzzle?.id ?? currentPuzzle.id} showMessage={showMessage}/>
 					</aside>
 				)}
 

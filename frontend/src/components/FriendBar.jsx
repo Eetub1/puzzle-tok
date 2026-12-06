@@ -1,12 +1,16 @@
 import { useState, useEffect } from "react"
-import { getFriends } from "../services/friendService.js"
+import { getFriends, sendFriendPuzzle } from "../services/friendService.js"
 import { Button } from "react-bootstrap"
+import "./Comments.css"
 
-const FriendBar = ({ puzzle_id, showMessage }) => {
+const FriendBar = ({ user_id, puzzle_id, showMessage }) => {
 	const [friends, setFriends] = useState([])
 
-	const handleSendPuzzle = () => {
+	const handleSendPuzzle = async (friend_id, friend_username) => {
+
 		try {
+			const data = await sendFriendPuzzle({puzzle_id, user_id, friend_id, friend_username})
+			console.log('friendbar jsx data!:', data)
 			showMessage('Puzzle sent successfully!')
 		} catch (error) {
 			showMessage(error.message, true)
@@ -23,16 +27,16 @@ const FriendBar = ({ puzzle_id, showMessage }) => {
 			}
 		}
 		fetchFriendData()
-	},[showMessage])
+	},[showMessage]) //Maybe shouldn't be here but eslint
 
 	return (
-		<div>
+		<div className="send-to-friends-bar">
 			<h3 className="friends-title">Friends ({friends.length})</h3>
 
 			{friends.length > 0 ?
 				friends.map(friend => (
 					<div className="friend-row" key={friend.id}> {friend.username}
-						<Button onClick={handleSendPuzzle} className="send-button">Send</Button>
+						<Button onClick={() => handleSendPuzzle(friend.id, friend.username)} className="send-button">Send</Button>
 					</div>
 				)) :
 				<div>No friends yet :(</div>}

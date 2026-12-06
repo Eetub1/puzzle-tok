@@ -54,10 +54,11 @@ CREATE TABLE friend_invitations (
 );
 
 CREATE TABLE friend_sent_puzzles (
-    id                bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    id                 bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     puzzle_id          text NOT NULL,
-    sender_id      bigint NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    receiver_id      bigint NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    sender_username    text NOT NULL,
+    sender_id          bigint NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    receiver_id        bigint NOT NULL REFERENCES users(id) ON DELETE CASCADE
 );
 
 CREATE TABLE email_verification_tokens (

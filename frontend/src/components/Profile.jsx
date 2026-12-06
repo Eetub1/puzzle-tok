@@ -3,7 +3,7 @@ import { Card, Button } from "react-bootstrap"
 import "./css/Profile.css"
 import { updateUserChessAccounts, getUserProfile } from "../services/userService"
 import { resendEmailVerification } from "../services/userService"
-import { searchUsers, sendFriendRequest, cancelInvite, getReceivedInvites, getFriends, acceptFriendInvite, declineFriendInvite } from "../services/friendService"
+import { searchUsers, sendFriendRequest, cancelInvite, getReceivedInvites, getFriends, acceptFriendInvite, declineFriendInvite, getFriendPuzzles } from "../services/friendService"
 
 const Profile = ({ showMessage, handleLogout }) => {
 	const [lichess, setLichess] = useState("")
@@ -15,7 +15,7 @@ const Profile = ({ showMessage, handleLogout }) => {
 	const [relevantUsers, setRelevantUsers] = useState([]) // usernames found by search
 	const [friendInvites, setFriendInvites] = useState([])
 	const [friends, setFriends] = useState([])
-
+	const [friend_puzzles, setFriendPuzzles] = useState([])
 
 	useEffect(() => {
 		const fetchData = async () => {
@@ -30,6 +30,11 @@ const Profile = ({ showMessage, handleLogout }) => {
 
 				const friends = await getFriends()
 				setFriends(friends)
+
+				const friend_puzzles = await getFriendPuzzles()
+				setFriendPuzzles(friend_puzzles)
+				console.log('friend puzzles!:', friend_puzzles)
+
 			} catch (error) {
 				showMessage(error.message, true)
 			}
@@ -164,6 +169,24 @@ const Profile = ({ showMessage, handleLogout }) => {
 
 	// console.log("Friend invites: ", friendInvites)
 
+	const searchPuzzlesByFriendId = (friendId) => {
+
+		const filtered = (friend_puzzles.filter( puzzle =>
+			puzzle.sender_id === friendId))
+
+		return filtered
+	}
+
+	const handleView = (fp_length) => {
+
+		console.log('FP', fp_length)
+
+		if (fp_length === 1) {
+			console.log('View pressed!')
+		} else {
+			console.log('View!')
+		}
+	}
 
 	return (
 		<div id="profile-page">
@@ -193,8 +216,6 @@ const Profile = ({ showMessage, handleLogout }) => {
 
 						{profile?.emailVerified ? <p className="text-success">Email verified</p> : <p className="text-warning">Email not verified</p>}
 					</div>
-
-
 				</Card.Body>
 			</Card>
 
@@ -242,6 +263,25 @@ const Profile = ({ showMessage, handleLogout }) => {
 								</div>
 							))}
 						</div>
+					</div>
+				</Card.Body>
+			</Card>
+
+
+			<Card id="friends-sent-puzzles-card">
+				<Card.Header>
+					<h4>Puzzles from Friends</h4>
+				</Card.Header>
+
+				<Card.Body>
+					<div className="friends-section">
+						{friend_puzzles.length > 0 ?
+							friend_puzzles.map(fp => (
+								<div className="card-row" key={fp.id}>{fp.sender_username} ({searchPuzzlesByFriendId(fp.sender_id).length})
+									<Button onClick={() => handleView(searchPuzzlesByFriendId(fp.sender_id).length)}>View</Button>
+								</div>
+							)) :
+							<div>No puzzles from friends yet :(</div>}
 					</div>
 				</Card.Body>
 			</Card>

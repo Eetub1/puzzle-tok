@@ -294,16 +294,34 @@ friendsRouter.post("/invitation/decline", async (req, res) => {
 friendsRouter.post("/send_puzzles", async (req, res) => {
 
     console.log('send puzzles body',req.body)
-    const { puzzle_id, sender_id, receiver_id } = req.body ?? {}
-    console.log('sending puzzle_id',puzzle_id, "to:", sender_id, "from", receiver_id)
+    const { puzzle_id, user_id, friend_id, friend_username } = req.body
+    console.log('sending puzzle_id',puzzle_id, "to:", friend_id, friend_username, "from", user_id)
 
     await pool.query(`
-        INSERT INTO friend_sent_puzzles (puzzle_id, sender_id, receiver_id)
-        VALUES ($1, $2, $3)`,
-        [puzzle_id, sender_id, receiver_id]
+        INSERT INTO friend_sent_puzzles (puzzle_id, sender_id, receiver_id, sender_username)
+        VALUES ($1, $2, $3, $4)`,
+        [puzzle_id, user_id, friend_id, friend_username]
     )
 
-    return res.status(201).json({ puzzle_id: puzzle_id, sender_id: sender_id, receiver_id: receiver_id})
+    return res.status(201).json({ puzzle_id: puzzle_id, user_id: user_id, friend_id: friend_id, friend_username: friend_username})
+})
+
+friendsRouter.get("/get_puzzles", async (req, res) => {
+    const userId = req.user.id
+
+    try {
+        const result = await pool.query(`
+            SELECT id, puzzle_id, sender_id, sender_username FROM friend_sent_puzzles
+            WHERE receiver_id = $1
+            ORDER BY sender_id`,
+            [userId]
+        )
+
+        return res.json(result.rows)
+    } catch (error) {
+        console.error("Error fetching puzzles sent by friends:", error)
+        return res.status(500).json({ error: "Internal server error" })
+    }
 })
 
 export default friendsRouter
