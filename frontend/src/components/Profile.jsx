@@ -5,7 +5,7 @@ import { updateUserChessAccounts, getUserProfile } from "../services/userService
 import { resendEmailVerification } from "../services/userService"
 import { searchUsers, sendFriendRequest, cancelInvite, getReceivedInvites, getFriends, acceptFriendInvite, declineFriendInvite, getFriendPuzzles } from "../services/friendService"
 
-const Profile = ({ showMessage, handleLogout }) => {
+const Profile = ({ showMessage, handleLogout, handleMenuClick}) => {
 	const [lichess, setLichess] = useState("")
 	const [chessCom, setChessCom] = useState("")
 	const [profile, setProfile] = useState(null) // Contains username, email, verification status and chess account usernames
@@ -183,8 +183,14 @@ const Profile = ({ showMessage, handleLogout }) => {
 
 		if (fp_length === 1) {
 			console.log('View pressed!')
+			redirect("/puzzles")
 		} else {
 			console.log('View!')
+			return (
+				<div>
+					<p>Hi</p>
+				</div>
+			)
 		}
 	}
 
@@ -268,7 +274,7 @@ const Profile = ({ showMessage, handleLogout }) => {
 			</Card>
 
 
-			<Card id="friends-sent-puzzles-card">
+			<Card id="friends">
 				<Card.Header>
 					<h4>Puzzles from Friends</h4>
 				</Card.Header>
@@ -277,8 +283,8 @@ const Profile = ({ showMessage, handleLogout }) => {
 					<div className="friends-section">
 						{friend_puzzles.length > 0 ?
 							friend_puzzles.map(fp => (
-								<div className="card-row" key={fp.id}>{fp.sender_username} ({searchPuzzlesByFriendId(fp.sender_id).length})
-									<Button onClick={() => handleView(searchPuzzlesByFriendId(fp.sender_id).length)}>View</Button>
+								<div className="card-row" key={fp.id}>{fp.sender_username} ({searchPuzzlesByFriendId(fp.sender_id).length}) {fp.puzzle_id}
+									<Button onClick={() => handleMenuClick("Puzzles")}>View</Button>
 								</div>
 							)) :
 							<div>No puzzles from friends yet :(</div>}

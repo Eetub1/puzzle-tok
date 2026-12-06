@@ -156,9 +156,6 @@ const ChessReels = ({ handleLogout, showMessage, user_id }) => {
 					<Dropdown.Item active={menuOpen === "Openings"} onClick={() => handleMenuClick("Openings")}>Openings</Dropdown.Item>
 					<Dropdown.Item active={menuOpen === "DailyPuzzle"} onClick={() => handleMenuClick("DailyPuzzle")}>Daily Puzzle</Dropdown.Item>
 				</Dropdown.Menu>
-				{menuOpen === "Puzzles" && (
-					<button onClick={() => setPressedPref(!pressedPref)} className="pref-btn" aria-label="Filter">Filter</button>
-				)}
 				<button onClick={() => handleMenuClick("Profile")} className="profile-btn" aria-label="Profile">👤</button>
 			</div>
 
@@ -206,7 +203,7 @@ const ChessReels = ({ handleLogout, showMessage, user_id }) => {
 							/>
 						)}
 						{menuOpen === "YourMatches" && <Matches showMessage={showMessage}/>}
-						{menuOpen === "Profile" && <Profile showMessage={showMessage} handleLogout={handleLogout}/>}
+						{menuOpen === "Profile" && <Profile showMessage={showMessage} handleLogout={handleLogout} handleMenuClick={handleMenuClick}/>}
 						{menuOpen === "OwnPuzzles" && <OwnPuzzles boardRef={boardRef} showMessage={showMessage} ownPuzzles={ownPuzzles}></OwnPuzzles>}
 					</div>
 				)}
