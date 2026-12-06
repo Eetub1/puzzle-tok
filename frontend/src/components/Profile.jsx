@@ -177,22 +177,19 @@ const Profile = ({ showMessage, handleLogout, handleMenuClick}) => {
 		return filtered
 	}
 
+	// Later fancier things
 	const handleView = (fp_length) => {
 
 		console.log('FP', fp_length)
 
 		if (fp_length === 1) {
-			console.log('View pressed!')
-			redirect("/puzzles")
+			handleMenuClick("Puzzles")
 		} else {
-			console.log('View!')
-			return (
-				<div>
-					<p>Hi</p>
-				</div>
-			)
+			handleMenuClick("Puzzles")
 		}
 	}
+
+	//() => handleMenuClick("Puzzles")
 
 	return (
 		<div id="profile-page">
@@ -284,7 +281,7 @@ const Profile = ({ showMessage, handleLogout, handleMenuClick}) => {
 						{friend_puzzles.length > 0 ?
 							friend_puzzles.map(fp => (
 								<div className="card-row" key={fp.id}>{fp.sender_username} ({searchPuzzlesByFriendId(fp.sender_id).length}) {fp.puzzle_id}
-									<Button onClick={() => handleMenuClick("Puzzles")}>View</Button>
+									<Button onClick={() => handleView(searchPuzzlesByFriendId(fp.sender_id).length)}>View</Button>
 								</div>
 							)) :
 							<div>No puzzles from friends yet :(</div>}

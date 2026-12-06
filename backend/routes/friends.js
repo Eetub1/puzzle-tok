@@ -300,9 +300,10 @@ friendsRouter.post("/send_puzzles", async (req, res) => {
     await pool.query(`
         INSERT INTO friend_sent_puzzles (puzzle_id, sender_id, receiver_id, sender_username)
         VALUES ($1, $2, $3, $4)`,
-        [puzzle_id, user_id, friend_id, friend_username]
+        [puzzle_id, friend_id, user_id, friend_username]
     )
 
+    //console.log(res)
     return res.status(201).json({ puzzle_id: puzzle_id, user_id: user_id, friend_id: friend_id, friend_username: friend_username})
 })
 
