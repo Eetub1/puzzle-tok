@@ -291,5 +291,19 @@ friendsRouter.post("/invitation/decline", async (req, res) => {
     }
 })
 
+friendsRouter.post("/send_puzzles", async (req, res) => {
+
+    console.log('send puzzles body',req.body)
+    const { puzzle_id, sender_id, receiver_id } = req.body ?? {}
+    console.log('sending puzzle_id',puzzle_id, "to:", sender_id, "from", receiver_id)
+
+    await pool.query(`
+        INSERT INTO friend_sent_puzzles (puzzle_id, sender_id, receiver_id)
+        VALUES ($1, $2, $3)`,
+        [puzzle_id, sender_id, receiver_id]
+    )
+
+    return res.status(201).json({ puzzle_id: puzzle_id, sender_id: sender_id, receiver_id: receiver_id})
+})
 
 export default friendsRouter
