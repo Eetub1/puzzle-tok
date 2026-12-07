@@ -203,7 +203,7 @@ const ChessReels = ({ handleLogout, showMessage, user_id }) => {
 							/>
 						)}
 						{menuOpen === "YourMatches" && <Matches showMessage={showMessage}/>}
-						{menuOpen === "Profile" && <Profile showMessage={showMessage} handleLogout={handleLogout} handleMenuClick={handleMenuClick}/>}
+						{menuOpen === "Profile" && <Profile showMessage={showMessage} handleLogout={handleLogout} handleMenuClick={handleMenuClick} puzzleQueue={puzzleQueue}/>}
 						{menuOpen === "OwnPuzzles" && <OwnPuzzles boardRef={boardRef} showMessage={showMessage} ownPuzzles={ownPuzzles}></OwnPuzzles>}
 					</div>
 				)}

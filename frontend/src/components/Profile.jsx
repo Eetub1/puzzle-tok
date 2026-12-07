@@ -5,7 +5,7 @@ import { updateUserChessAccounts, getUserProfile } from "../services/userService
 import { resendEmailVerification } from "../services/userService"
 import { searchUsers, sendFriendRequest, cancelInvite, getReceivedInvites, getFriends, acceptFriendInvite, declineFriendInvite, getFriendPuzzles } from "../services/friendService"
 
-const Profile = ({ showMessage, handleLogout, handleMenuClick}) => {
+const Profile = ({ showMessage, handleLogout, handleMenuClick, puzzleQueue}) => {
 	const [lichess, setLichess] = useState("")
 	const [chessCom, setChessCom] = useState("")
 	const [profile, setProfile] = useState(null) // Contains username, email, verification status and chess account usernames
@@ -16,7 +16,6 @@ const Profile = ({ showMessage, handleLogout, handleMenuClick}) => {
 	const [friendInvites, setFriendInvites] = useState([])
 	const [friends, setFriends] = useState([])
 	const [friend_puzzles, setFriendPuzzles] = useState([])
-
 	useEffect(() => {
 		const fetchData = async () => {
 			try {
@@ -177,19 +176,11 @@ const Profile = ({ showMessage, handleLogout, handleMenuClick}) => {
 		return filtered
 	}
 
-	// Later fancier things
-	const handleView = (fp_length) => {
+	const handleView = (puzzle_id) => {
 
-		console.log('FP', fp_length)
-
-		if (fp_length === 1) {
-			handleMenuClick("Puzzles")
-		} else {
-			handleMenuClick("Puzzles")
-		}
+		puzzleQueue.setFirst(puzzle_id)
+		handleMenuClick("Puzzles")
 	}
-
-	//() => handleMenuClick("Puzzles")
 
 	return (
 		<div id="profile-page">
@@ -281,7 +272,7 @@ const Profile = ({ showMessage, handleLogout, handleMenuClick}) => {
 						{friend_puzzles.length > 0 ?
 							friend_puzzles.map(fp => (
 								<div className="card-row" key={fp.id}>{fp.sender_username} ({searchPuzzlesByFriendId(fp.sender_id).length}) {fp.puzzle_id}
-									<Button onClick={() => handleView(searchPuzzlesByFriendId(fp.sender_id).length)}>View</Button>
+									<Button onClick={() => handleView(fp.puzzle_id)}>View</Button>
 								</div>
 							)) :
 							<div>No puzzles from friends yet :(</div>}
