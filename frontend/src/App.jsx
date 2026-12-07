@@ -42,7 +42,7 @@ const App = () => {
 		setMessage({ message: text, isError })
 		setTimeout(() => {
 			setMessage(null)
-		}, 4000)
+		}, 3000)
 	}
 
 
@@ -53,7 +53,7 @@ const App = () => {
 					?
 					<div>
 						{message && <Message data={message}/>}
-						<ChessReels handleLogout={handleLogout} showMessage={showMessage} user_id={user.id}/>
+						<ChessReels handleLogout={handleLogout} showMessage={showMessage} setMessage={setMessage} user_id={user.id} username={user.username}/>
 					</div>
 					: <Navigate to="/login"/>}
 				/>

@@ -16,7 +16,7 @@ import { getUserProfile } from "../services/userService.js"
 import EvalBar from './chessboard/EvalBar.jsx'
 import Matches from "./Matches.jsx"
 
-const ChessReels = ({ handleLogout, showMessage, user_id }) => {
+const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 	const [menuOpen, setMenuOpen] = useState("DailyPuzzle")
 	const {difficulty, color, failed, theme, opening, setDifficulty, setColor, setFailed, setTheme, setOpening} = usePreference()
 	const puzzleQueue = usePuzzleQueue({menuOpen, difficulty, color, failed, theme, opening, user_id})
@@ -216,7 +216,7 @@ const ChessReels = ({ handleLogout, showMessage, user_id }) => {
 
 				{isPuzzlesMenu && puzzleCleared && showFriendBar && (
 					<aside className="friends-panel">
-						<FriendBar user_id={user_id} puzzle_id={currentPuzzle.puzzle?.id ?? currentPuzzle.id} showMessage={showMessage}/>
+						<FriendBar user_id={user_id} puzzle_id={currentPuzzle.puzzle?.id ?? currentPuzzle.id} showMessage={showMessage} username={username}/>
 					</aside>
 				)}
 

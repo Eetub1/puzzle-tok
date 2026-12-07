@@ -142,8 +142,24 @@ const sendFriendPuzzle = async details => {
 	return data
 }
 
-const getFriendPuzzles = async () => {
-	const response = await fetch(`/api/friends/get_puzzles`, {
+const getFriendPuzzlesReceived = async () => {
+	const response = await fetch(`/api/friends/get_puzzles_received`, {
+		method: "GET",
+		headers: {
+			"Authorization": `Bearer ${getToken()}` }
+	})
+	const data = await response.json()
+
+	isTokenValid(response.status)
+
+	if (!response.ok) {
+		throw new Error(`Couldn't fetch friends: ${data.error}`)
+	}
+	return data
+}
+
+const getFriendPuzzlesSent = async () => {
+	const response = await fetch(`/api/friends/get_puzzles_sent`, {
 		method: "GET",
 		headers: {
 			"Authorization": `Bearer ${getToken()}` }
@@ -167,5 +183,6 @@ export {
 	acceptFriendInvite,
 	declineFriendInvite,
 	sendFriendPuzzle,
-	getFriendPuzzles
+	getFriendPuzzlesReceived,
+	getFriendPuzzlesSent
 }

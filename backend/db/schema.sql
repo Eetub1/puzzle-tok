@@ -58,7 +58,8 @@ CREATE TABLE friend_sent_puzzles (
     puzzle_id          text NOT NULL,
     sender_username    text NOT NULL,
     sender_id          bigint NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-    receiver_id        bigint NOT NULL REFERENCES users(id) ON DELETE CASCADE
+    receiver_id        bigint NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    receiver_username    text NOT NULL
 );
 
 CREATE TABLE email_verification_tokens (

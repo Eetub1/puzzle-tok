@@ -3,13 +3,13 @@ import { getFriends, sendFriendPuzzle } from "../services/friendService.js"
 import { Button } from "react-bootstrap"
 import "./Comments.css"
 
-const FriendBar = ({ user_id, puzzle_id, showMessage }) => {
+const FriendBar = ({ user_id, puzzle_id, showMessage, username }) => {
 	const [friends, setFriends] = useState([])
 
 	const handleSendPuzzle = async (friend_id, friend_username) => {
 
 		try {
-			const data = await sendFriendPuzzle({puzzle_id, user_id, friend_id, friend_username})
+			const data = await sendFriendPuzzle({puzzle_id, user_id, friend_id, friend_username, username})
 			console.log('friendbar jsx data!:', data)
 			showMessage('Puzzle sent successfully!')
 		} catch (error) {
