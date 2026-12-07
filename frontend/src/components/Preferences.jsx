@@ -3,7 +3,7 @@ import { prefChange } from "../services/preferenceService"
 import { themes } from "../themes.js"
 import { openings } from "../openings.js"
 import { Button } from "react-bootstrap"
-import "./Preferences.css"
+import "./css/Preferences.css"
 
 const Preferences = ({user_id, difficulty, color, failed, theme, opening, setDifficulty, setColor, setFailed, setTheme, setOpening, showMessage}) => {
 	const [pressed, setPressed] = useState("")

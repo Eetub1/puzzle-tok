@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useImperativeHandle, forwardRef } from 'react'
 import { Chessboard } from 'react-chessboard'
 import { Chess } from 'chess.js'
-import './PuzzleBoard.css'
+import './css/PuzzleBoard.css'
 import { PromotionChooser } from './PromotionChooser.jsx'
 import { getSquareStyles } from './SquareStyles.jsx'
 import { setFailedPuzzle, removeFailedPuzzle} from "../../services/failedPuzzleService.js"
@@ -9,7 +9,16 @@ import { setPuzzleAttempt } from "../../services/puzzleAttemptService.js"
 import StatusRow from './StatusRow.jsx'
 
 // PuzzleBoard component that renders chessboard for given puzzle
-const PuzzleBoard = forwardRef(function PuzzleBoard({puzzle, preview = false, onEnded, streak, playerRating, onCleared}, ref) {
+const PuzzleBoard = forwardRef(function PuzzleBoard({
+	puzzle,
+	preview = false,
+	onEnded,
+	streak,
+	playerRating,
+	onCleared,
+	isOwnPuzzle = false,
+	ownPuzzleInfoText}, ref) {
+
 	const savedState = puzzle.savedState
 	const retryUsed = useRef(savedState?.retryUsed ?? false)
 	const solutionUsed = useRef(savedState?.solutionUsed ?? false)
@@ -20,7 +29,7 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({puzzle, preview = false, on
 	const [attemptFailed, setAttemptFailed] = useState(savedState?.attemptFailed ?? false) // Track if the user has failed the puzzle attempt
 	const [selectedSquare, setSelectedSquare] = useState(null)
 	const [pendingPromotion, setPendingPromotion] = useState(null)
-	const[lastMove, setLastMove] = useState(savedState?.lastMove ?? puzzle.lastMove)
+	const [lastMove, setLastMove] = useState(savedState?.lastMove ?? puzzle.lastMove)
 	const [hintSquare, setHintSquare] = useState(null)
 	const [hoveredSquare, setHoveredSquare] = useState(null)
 	const [isDragging, setIsDragging] = useState(false)
@@ -54,6 +63,10 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({puzzle, preview = false, on
 	}, [game, puzzleMoveIndex, playerColor])
 
 	useEffect(() => {
+		if (isOwnPuzzle) {
+			return
+		}
+
 		if (puzzleStatus === 'solved' && !preview) {
 			onCleared?.(puzzle) // Unlocks the comments once the puzzle has been cleared
 		}
@@ -133,7 +146,9 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({puzzle, preview = false, on
 		computerMove(nextMove, 'solution move failed')
 		setAttemptFailed(true)
 		setPuzzleStatus('playing')
-		if(!failedPuzzle.current) {
+
+		// don't record own puzzles into failed puzzles
+		if(!failedPuzzle.current && !isOwnPuzzle) {
 			attemptRecorded.current = true
 			setFailedPuzzle(puzzle.id, puzzle.rating, retryUsed.current).then((result) => {
 				console.log(result.message)
@@ -310,7 +325,8 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({puzzle, preview = false, on
 					setFeedbackMark(null)
 					setPuzzleStatus('playing')
 				}, 1000)
-				if(!failedPuzzle.current) {
+
+				if(!failedPuzzle.current && !isOwnPuzzle) {
 					attemptRecorded.current = true
 					setFailedPuzzle(puzzle.id, puzzle.rating, retryUsed.current).then((result) => {
 						console.log(result.message)
@@ -346,7 +362,7 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({puzzle, preview = false, on
 			setPuzzleMoveIndex(nextIndex)
 			if (nextIndex >= puzzleMoves.length) {
 				setPuzzleStatus('solved')
-				if(!failedPuzzle.current) {
+				if(!failedPuzzle.current && !isOwnPuzzle) {
 					removeFailedPuzzle(puzzle.id).then((result) => {
 						console.log(result.message)
 					}).catch((error) => {
@@ -459,6 +475,8 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({puzzle, preview = false, on
 				playerRating={playerRating}
 				ratingChange={ratingChange}
 				retryUsed={retryUsed.current}
+				isOwnPuzzle={isOwnPuzzle}
+				ownPuzzleInfoText={ownPuzzleInfoText}
 			/>
 			<div className= "board-wrapper">
 				<Chessboard

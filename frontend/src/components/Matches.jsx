@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react"
-import "./Matches.css"
+import "./css/Matches.css"
 import { Card, Button } from "react-bootstrap"
-import { getUserGames, getUserProfile, saveOwnPuzzles } from "../services/userService.js"
+import { getUserGames, getUserProfile, saveOwnPuzzles, getAnalyzedGames } from "../services/userService.js"
 import { generatePuzzles } from "../utils/puzzleGenerator.js"
 
-const GAMES_PER_SITE = 25
+const MAX_GAMES_PER_SITE = 25
 
 const Matches = ({ showMessage }) => {
 	const [profile, setProfile] = useState(null) // Contains username, lichess and chess.com usernames and email if it has been verified
@@ -21,7 +21,7 @@ const Matches = ({ showMessage }) => {
 
 		const fetchMatches = async () => {
 			try {
-				const games = await getUserGames(GAMES_PER_SITE)
+				const games = await getUserGames(MAX_GAMES_PER_SITE)
 				localStorage.setItem("userGames", JSON.stringify(games)) // Store the fetched games in local storage
 				setMatches(games)
 			} catch (error) {
@@ -30,7 +30,7 @@ const Matches = ({ showMessage }) => {
 			}
 		}
 		fetchMatches()
-	}, [matches.length, showMessage])
+	}, [matches.length]) // keeps complaining about missing dependency, dont add it because it causes infinite renders
 
 
 	useEffect(() => {
@@ -114,16 +114,53 @@ const Matches = ({ showMessage }) => {
 
 
 	const handleGeneratePuzzles = async () => {
-		if (processedMatches.length === 0) {
+		if (filteredMatches.length === 0) {
 			showMessage("No matches available to generate puzzles from.", true)
 			return
 		}
 
 		setGeneratingPuzzles(true)
 		try {
-			const puzzles = await generatePuzzles(processedMatches)
+
+			const analyzedGames = await getAnalyzedGames()
+			const analyzedGamesSet = new Set(analyzedGames.map(game => game.gameId))
+			const newMatches = filteredMatches.filter(match => !analyzedGamesSet.has(`${match.id}`))
+
+			if (newMatches.length === 0) {
+				showMessage("All of these games have already been analyzed.")
+				return
+			}
+
+			const puzzles = await generatePuzzles(newMatches)
 			console.log("Puzzles", puzzles)
-			await saveOwnPuzzles(puzzles)
+
+			// create a mapping gameId -> how many puzzles from that game
+			const mapping = {}
+			for (const puzzle of puzzles) {
+				if (!Object.hasOwn(mapping, puzzle.gameId)) {
+					mapping[puzzle.gameId] = 0
+				}
+				mapping[puzzle.gameId] += 1
+			}
+
+			// add how many puzzles were generated from each match
+			const modifiedMatches = matches.map(match => {
+				if (Object.hasOwn(mapping, match.id)) {
+					return {...match, puzzleCount: mapping[match.id]}
+				}
+				return match
+			})
+
+			localStorage.setItem("userGames", JSON.stringify(modifiedMatches))
+			setMatches(modifiedMatches)
+
+			showMessage(`Generated ${puzzles.length} puzzles from ${newMatches.length} games. You can find these on the puzzles page.`)
+
+			// also save the analyzed games so we don't analyze them again
+			await saveOwnPuzzles(
+				puzzles,
+				newMatches.map(match => ({ source: match.source, gameId: match.id })),
+			)
 		} catch (error) {
 			showMessage(error.message, true)
 		} finally {
@@ -144,17 +181,18 @@ const Matches = ({ showMessage }) => {
 
 			<div id="matches-section">
 				<div id="filter-options">
-					<button className="btn" onClick={() => setFilter("all")}>All</button>
-					<button className="btn" onClick={() => setFilter("rapid")}>Rapid</button>
-					<button className="btn" onClick={() => setFilter("blitz")}>Blitz</button>
-					<button className="btn" onClick={() => setFilter("bullet")}>Bullet</button>
-					<button className="btn" onClick={() => setFilter("lichess")}>Lichess</button>
-					<button className="btn" onClick={() => setFilter("chesscom")}>Chess.com</button>
+					<button className="matches-btn" onClick={() => setFilter("all")}>All</button>
+					<button className="matches-btn" onClick={() => setFilter("rapid")}>Rapid</button>
+					<button className="matches-btn" onClick={() => setFilter("blitz")}>Blitz</button>
+					<button className="matches-btn" onClick={() => setFilter("bullet")}>Bullet</button>
+					<button className="matches-btn" onClick={() => setFilter("lichess")}>Lichess</button>
+					<button className="matches-btn" onClick={() => setFilter("chesscom")}>Chess.com</button>
 				</div>
 
-				<div id="generate-puzzles-section">
-					{generatingPuzzles ? <div>Generating puzzles...</div> : <Button onClick={handleGeneratePuzzles}>Generate puzzles</Button>}
-				</div>
+				{filteredMatches.length !== 0 &&
+					<div id="generate-puzzles-section">
+						{generatingPuzzles ? <div>Generating puzzles...</div> : <Button onClick={handleGeneratePuzzles}>Generate puzzles from {filter}</Button>}
+					</div>}
 
 				{renderMatches(filteredMatches)}
 			</div>
@@ -187,6 +225,7 @@ const renderMatch = match => {
 					</div>
 					<span>{match.source}</span>
 					<span> {match.played}</span>
+					{match.puzzleCount !== undefined && <span> | {match.puzzleCount} puzzles</span>}
 				</div>
 				<a href={match.url} target="_blank" rel="noopener noreferrer">link</a>
 			</div>

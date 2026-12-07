@@ -1,0 +1,100 @@
+#profile-page {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: #e6e2dd;
+}
+
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 8px;
+}
+
+.profile-header h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+#account-card, #chess-accounts-card, #puzzle-stats-card, #friends-card {
+  margin-top: 25px;
+  width: min(600px, 90%);
+  background-color: #1f1c18;
+  color: #e6e2dd;
+}
+
+#logout-btn {
+  background: transparent;
+  color: #a13737;
+  border: 1px solid #ff5555;
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+#logout-btn:hover {
+  background: #ff5555;
+  color: #10140f;
+}
+
+/* Table-like Row Layout */
+.card-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+}
+
+.card-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.row-label {
+  color: #a0a0a0;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.row-value {
+  color: #f2f2f2;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.cool-btn {
+  padding: 0px;
+  margin-left: 10px;
+}
+
+#your-friends-container, #received-invites-container {
+  margin-bottom: 30px;
+}
+
+#friend-username {
+  margin-left: auto;
+}
+
+#friend-username-container {
+  display: flex;
+}
+
+.user-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px;
+  margin-bottom: 12px;
+  border-top: 2px solid white;
+  border-bottom: 2px solid white;
+  border-radius: 7px;
+}

@@ -156,7 +156,8 @@ body,
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
-
+.own-puzzles-btn,
+.save-btn,
 .pref-btn {
   background: transparent;
   color: var(--text);
@@ -354,4 +355,9 @@ body,
     height: 38px;
     font-size: 14px;
   }
+}
+
+.puzzles-left-buttons-container {
+  display: flex;
+  flex-direction: column;
 }

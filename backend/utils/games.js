@@ -77,19 +77,29 @@ const getChessComActiveMonths = async username => {
 const getChessComGames = async (username, limit) => {
     // The chess.com API works a bit differently than the lichess one
     // First we need to retrieve what months the user has games on chess.com
+    // URLs for each month are of this form:
+    // https://api.chess.com/pub/player/{username}/games/{VVVV}/{KK}
+
     const archives = await getChessComActiveMonths(username)
-    const lastMonth = archives[archives.length - 1] // https://api.chess.com/pub/player/{username}/games/{VVVV}/{KK}
-    const gamesUrl = `https://api.chess.com/pub/player/${username}/`.concat("games/", lastMonth.split("/games/")[1])
+    archives.reverse() // start with the most recent month
 
-    const response = await fetch(gamesUrl)
+    const games = []
+    let currentMonthIndex = 0
+    while (games.length < limit && currentMonthIndex < archives.length) {
+        const month = archives[currentMonthIndex]
+        const response = await fetch(month)
 
-    if (!response.ok) {
-		throw new Error(`Chess.com games request failed: ${response.status}`)
-	}
+        if (!response.ok) {
+            throw new Error(`Chess.com games request failed: ${response.status}`)
+        }
+        
+        const data = await response.json()
+        data.games.reverse()
+        games.push(...data.games)
+        currentMonthIndex++
+    }
     
-    const data = await response.json()
-
-    return data.games.slice(0, limit).map(normalizeChessComGame)
+    return games.slice(0, limit).map(normalizeChessComGame)
 }
 
 export { getLichessGames, getChessComGames }
