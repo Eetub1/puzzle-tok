@@ -13,7 +13,7 @@ const FriendBar = ({ user_id, puzzle_id, showMessage }) => {
 			console.log('friendbar jsx data!:', data)
 			showMessage('Puzzle sent successfully!')
 		} catch (error) {
-			showMessage(error.message, true)
+			showMessage(error.message)
 		}
 	}
 

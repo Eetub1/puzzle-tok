@@ -136,7 +136,7 @@ const sendFriendPuzzle = async details => {
 	const data = await response.json()
 
 	if (!response.ok) {
-		throw new Error(`Sending puzzle to a friend failed: ${data.error}`)
+		throw new Error(`${data.error}`)
 	}
 
 	return data

@@ -297,13 +297,23 @@ friendsRouter.post("/send_puzzles", async (req, res) => {
     const { puzzle_id, user_id, friend_id, friend_username } = req.body
     console.log('sending puzzle_id',puzzle_id, "to:", friend_id, friend_username, "from", user_id)
 
-    await pool.query(`
-        INSERT INTO friend_sent_puzzles (puzzle_id, sender_id, receiver_id, sender_username)
-        VALUES ($1, $2, $3, $4)`,
-        [puzzle_id, friend_id, user_id, friend_username]
+    // Check that friend has already sent that puzzle
+    const result = await pool.query(`
+        SELECT id, puzzle_id, sender_id FROM friend_sent_puzzles
+            WHERE puzzle_id = $1 AND sender_id = $2`,
+        [puzzle_id, friend_id]
     )
 
-    //console.log(res)
+    if (result.rowCount === 0) {
+        await pool.query(`
+            INSERT INTO friend_sent_puzzles (puzzle_id, sender_id, receiver_id, sender_username)
+            VALUES ($1, $2, $3, $4)`,
+            [puzzle_id, friend_id, user_id, friend_username]
+        )
+    } else {
+        return res.status(400).json({ error: "You already sent this puzzle to this friend" })
+    }
+    
     return res.status(201).json({ puzzle_id: puzzle_id, user_id: user_id, friend_id: friend_id, friend_username: friend_username})
 })
 
