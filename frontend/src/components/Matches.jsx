@@ -30,7 +30,7 @@ const Matches = ({ showMessage }) => {
 			}
 		}
 		fetchMatches()
-	}, [matches.length, showMessage])
+	}, [matches.length]) // keeps complaining about missing dependency, dont add it because it causes infinite renders
 
 
 	useEffect(() => {
