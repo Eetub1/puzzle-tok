@@ -10,6 +10,12 @@ const Comments = ({ puzzleId }) => {
 	const [text, setText] = useState("")
 	const [loading, setLoading] = useState(true)
 	const [error, setError] = useState(null)
+	const [isOpen, setIsOpen] = useState(true)
+
+	// Reset isOpen whenever the puzzle changes so comments open up for new puzzles
+	useEffect(() => {
+		setIsOpen(true)
+	}, [puzzleId])
 
 	// Load the comments whenever the puzzle changes
 	useEffect(() => {
@@ -40,7 +46,7 @@ const Comments = ({ puzzleId }) => {
 		if (!body) return
 		try {
 			const newComment = await postComment(puzzleId, body)
-			setComments(prev => [newComment, ...prev]) // newest first (I'm not cooking up an algorithm system)
+			setComments(prev => [newComment, ...prev])
 			setText("")
 			setError(null)
 		} catch (err) {
@@ -58,11 +64,21 @@ const Comments = ({ puzzleId }) => {
 		}
 	}
 
-	if (!puzzleId) return <p className="comments-empty">Comments unavailable for this puzzle.</p>
+	if (!isOpen || !puzzleId) return null
 
 	return (
 		<div className="comments">
-			<h3 className="comments-title">Comments ({comments.length})</h3>
+			<div className="comments-header">
+				<h3 className="comments-title">Comments ({comments.length})</h3>
+				<button
+					type="button"
+					className="comments-close"
+					onClick={() => setIsOpen(false)}
+					aria-label="Close comments"
+				>
+					✕
+				</button>
+			</div>
 
 			<form className="comments-form" onSubmit={handleSubmit}>
 				<input

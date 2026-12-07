@@ -28,6 +28,33 @@ const ChessReels = ({ handleLogout, showMessage, setMessage, user_id }) => {
 
 	const boardRef = useRef(null)
 
+	// Mobile swipe handling
+const touchStartY = useRef(null)
+
+	const handleTouchStart = (e) => {
+		// Ignore touches starting inside the board so piece dragging still works normally
+		if (e.target.closest('.board-wrapper')) {
+			touchStartY.current = null
+			return
+		}
+		touchStartY.current = e.touches[0].clientY
+	}
+
+	const handleTouchEnd = (e) => {
+		if (touchStartY.current === null) return
+		const deltaY = touchStartY.current - e.changedTouches[0].clientY
+		touchStartY.current = null
+
+		// Threshold of 50px to register a swipe
+		if (Math.abs(deltaY) > 50) {
+			if (deltaY > 0) {
+				goNext() // Swiped up -> next puzzle
+			} else {
+				goPrev() // Swiped down -> previous puzzle
+			}
+		}
+	}
+
 	// Functions to handle navigate between puzzle and saving puzzle state
 	function handleNextPuzzle() {
 		puzzleQueue.handleNextPuzzle(boardRef.current?.getPuzzleState())
@@ -127,21 +154,27 @@ const ChessReels = ({ handleLogout, showMessage, setMessage, user_id }) => {
 					<Dropdown.Item active={menuOpen === "Openings"} onClick={() => handleMenuClick("Openings")}>Openings</Dropdown.Item>
 					<Dropdown.Item active={menuOpen === "DailyPuzzle"} onClick={() => handleMenuClick("DailyPuzzle")}>Daily Puzzle</Dropdown.Item>
 				</Dropdown.Menu>
-				<button onClick={() => navigate("/profile")} className="profile-btn" aria-label="Profile">👤</button>
+				{menuOpen === "Puzzles" && (
+					<button onClick={() => setPressedPref(!pressedPref)} className="pref-btn" aria-label="Filter">Filter</button>
+				)}
 				<button onClick={() => handleMenuClick("Profile")} className="profile-btn" aria-label="Profile">👤</button>
 			</div>
 
 			<div className="content-row">
 
 				{menuOpen === "Puzzles" && <div className="filter-buttons">
-					<button onClick={() => setPressedPref(!pressedPref)} className="pref-btn">Filter puzzles</button>
 					{pressedPref === true && <Preferences user_id={user_id} difficulty={difficulty}
 						color={color} setDifficulty={setDifficulty} setColor={setColor}
 						failed={failed} setFailed={setFailed} theme={theme} setTheme={setTheme} opening={opening} setOpening={setOpening} showMessage={showMessage}/>}
 				</div>}
 
 				{isPuzzlesMenu ? (
-					<div className="reels-container" onWheel={handleWheel}>
+					<div
+					className="reels-container"
+					onWheel={handleWheel}
+					onTouchStart={handleTouchStart}
+					onTouchEnd={handleTouchEnd}
+					>
 						<div
 							className={`reels-slides${transition ? " reels-slides-animated" : ""}`}
 							style={{ transform: `translateY(-${slideIndex * 100}%)` }}

@@ -28,7 +28,7 @@ const Login = ({ setMessage, setUser }) => {
 	return (
 		<div className="auth-page">
 			<div className="auth-card">
-				<h2>Welcome Back</h2>
+				<h2>Welcome!</h2>
 
 				<form className="auth-form" onSubmit={handleSubmit}>
 					<div className="input-group">
