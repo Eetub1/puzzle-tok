@@ -6,7 +6,7 @@
   display: flex;
   flex-direction: column;
   gap: 20px;
-  color: #f2f2f2;
+  color: #e6e2dd;
 }
 
 .profile-header {
@@ -25,13 +25,13 @@
 #account-card, #chess-accounts-card, #puzzle-stats-card, #friends-card {
   margin-top: 25px;
   width: min(600px, 90%);
-  background-color: #0f0f11;
-  color: white;
+  background-color: #1f1c18;
+  color: #e6e2dd;
 }
 
 #logout-btn {
   background: transparent;
-  color: #ff5555;
+  color: #a13737;
   border: 1px solid #ff5555;
   border-radius: 20px;
   padding: 6px 16px;

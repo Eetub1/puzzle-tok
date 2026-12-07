@@ -1,7 +1,10 @@
 .chessboard-container {
     position: relative;
-    width: min(80dvw, calc(100dvh - 190px), 65rem);
+    width: min(92dvw, calc(100vh - 220px));
     margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .promotion-picker {
@@ -55,4 +58,11 @@
 .feedback-mark-wrong,
 .feedback-mark-checkmate {
     background-color: #F44336; /* Red for wrong */
+}
+
+@media (max-width: 768px) {
+  .chessboard-container {
+    width: min(94dvw, calc(100dvh - 220px));
+    margin: 0 auto;
+  }
 }

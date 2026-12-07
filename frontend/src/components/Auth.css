@@ -24,7 +24,7 @@
   font-size: 1.6rem;
   font-weight: 700;
   margin: 0;
-  color: #50a3a6;
+  color: #d4a373;
   text-align: center;
 }
 
@@ -58,12 +58,12 @@
 }
 
 .input-group input:focus {
-  border-color: #50a3a6;
+  border-color: #d4a373;
 }
 
 .auth-submit-btn {
-  background: #50a3a6;
-  border: 1px solid #50a3a6;
+  background: #d4a373;
+  border: 1px solid #d4a373;
   border-radius: 20px;
   color: #10140f;
   padding: 10px;
@@ -85,7 +85,7 @@
 }
 
 .auth-link {
-  color: #50a3a6;
+  color: #d4a373;
   text-decoration: none;
   font-weight: 600;
 }
