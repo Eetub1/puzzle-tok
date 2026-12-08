@@ -40,6 +40,29 @@ export function usePuzzleQueue({ menuOpen, difficulty, color, failed, theme, ope
 
 		console.log('Cleared queue!')
 		setPuzzleQueue([])
+
+		/*
+		const newBatch = async () => {
+			try {
+				const batch = await Promise.all([
+					getBatch(controller.signal, difficulty, color, failed, theme, opening, user_id),
+				])
+
+				console.log('get batch FILTERED: ', batch)
+
+			} catch (error) {
+				if (error.name !== 'AbortError') { // Ignore abort errors
+					console.error(error)
+				}
+			}
+		}
+
+		setPuzzleQueue(newBatch())
+		console.log('new set batch', puzzleQueue)
+
+		return () => {
+			controller.abort() // Abort fetch if new batch is requested
+		}*/
 	}
 
 	// Fetch puzzles when menuOpen is "Puzzles" and queue is empty, or fetch daily puzzle when menuOpen is "DailyPuzzle"
@@ -89,6 +112,12 @@ export function usePuzzleQueue({ menuOpen, difficulty, color, failed, theme, ope
 
 					console.log('get batch: ', batch)
 
+					/*
+					if (!controller.signal.aborted) {
+						setBatch(batch)
+						console.log(failedPuzzleIds)
+					}*/
+
 					const failedPuzzles = await Promise.all(
 						failedPuzzleIds.map(puzzleId => getPuzzleById(puzzleId, controller.signal))
 					)
@@ -106,13 +135,13 @@ export function usePuzzleQueue({ menuOpen, difficulty, color, failed, theme, ope
 				}
 			}
 
-			console.log("current queue", puzzleQueue)
+			console.log("current quque", puzzleQueue)
 			puzzleBatch()
 			return () => {
 				controller.abort() // Abort fetch if new batch is requested
 			}
 		}
-	}, [puzzleQueue.length, menuOpen, dailyPuzzle])
+	}, [puzzleQueue.length, menuOpen, dailyPuzzle, color, difficulty, failed])
 
 	// Handle moving to next puzzle in queue
 	function handleNextPuzzle(savedState) {

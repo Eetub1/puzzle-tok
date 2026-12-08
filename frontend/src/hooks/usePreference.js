@@ -13,13 +13,15 @@ const usePreference = (user_id) => {
 
 		const fetch_prefs = async () => {
 			try {
+				console.log('color',color)
+
 				const init_prefs = await getInitialPreferences(user_id)
 				setColor(init_prefs.color)
 				setDifficulty(init_prefs.difficulty)
 				setFailed(init_prefs.failed)
 				setTheme(init_prefs.theme)
 				setOpening(init_prefs.opening)
-				//console.log('init prefs here: ',init_prefs)
+				console.log('init prefs here: ',init_prefs)
 			} catch (error) {
 				setColor('both')
 				setDifficulty('normal')

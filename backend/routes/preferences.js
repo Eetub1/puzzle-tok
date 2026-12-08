@@ -5,6 +5,7 @@ const prefRouter = express.Router()
 const updatePreferences = async (user_id, color, difficulty, failed, theme, opening) => {
 
     const check = await pool.query(`SELECT * FROM preferences WHERE user_id = $1`, [user_id])
+    console.log('check:', check.rows)
 
     if (check.rowCount === 0) {
         const insert_res = await pool.query(`

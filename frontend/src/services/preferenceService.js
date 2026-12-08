@@ -19,11 +19,17 @@ const getInitialPreferences = async (user_id) => {
 		headers: {
 			"Content-Type": "application/json",},
 	})
-	const data = await response.json()
+	const json = await response.json()
+	console.log('jason', json)
+
+	const data = JSON.parse(json)
 
 	if (!response.ok) {
 		throw new Error("Failed to fetch preferences")
 	}
+
+	//console.log('color serv2', data.color)
+	//console.log('color serv', data['color'])
 
 	return {
 		color: data.color,

@@ -139,8 +139,9 @@ const Preferences = ({user_id, difficulty, color, failed, theme, opening, setDif
 					<label className="labelling" >Failed </label>
 					<select className="selection" id="failed"
 						value={failed} onChange={(event) => setFailed(event.target.value)}>
-						<option value="normal">Include</option>
-						<option value="failed">Exclude</option>
+						<option value="normal">No failed</option>
+						<option value="failed">Include failed</option>
+						<option value="only">Only failed</option>
 					</select>
 					<br></br>
 				</div>
