@@ -22,15 +22,16 @@ const prefChange = async preferences => {
 	return data
 }
 
-const getInitialPreferences = async (response) => {
-	response = await fetch(`/api/user/preferences`)
+const getInitialPreferences = async (user_id) => {
+	const response = await fetch(`/api/user/preferences/${user_id}`)
+
+	const data = response.json()
+	//console.log("jason:", data)
+
 	if (!response.ok) {
 		throw new Error("Failed to fetch preferences")
 	}
-	const json = await response.json()
-	// console.log("jason:", json)
-	const data = JSON.parse(json)
-	//console.log('service data: ',data, data["color"])
+
 	return {
 		color : data.color,
 		difficulty : data.difficulty,

@@ -278,7 +278,7 @@ const Profile = ({ showMessage, handleLogout, handleMenuClick, puzzleQueue}) => 
 			</Card>
 
 
-			<Card id="friends">
+			<Card id="received">
 				<Card.Header>
 					<h4>Puzzles From Friends</h4>
 				</Card.Header>
@@ -296,7 +296,7 @@ const Profile = ({ showMessage, handleLogout, handleMenuClick, puzzleQueue}) => 
 				</Card.Body>
 			</Card>
 
-			<Card id="sentfriends">
+			<Card id="sent">
 				<Card.Header>
 					<h4>Puzzles Sent To Friends</h4>
 				</Card.Header>

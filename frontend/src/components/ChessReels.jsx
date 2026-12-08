@@ -18,7 +18,7 @@ import Matches from "./Matches.jsx"
 
 const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 	const [menuOpen, setMenuOpen] = useState("DailyPuzzle")
-	const {difficulty, color, failed, theme, opening, setDifficulty, setColor, setFailed, setTheme, setOpening} = usePreference()
+	const {difficulty, color, failed, theme, opening, setDifficulty, setColor, setFailed, setTheme, setOpening} = usePreference(user_id)
 	const puzzleQueue = usePuzzleQueue({menuOpen, difficulty, color, failed, theme, opening, user_id})
 	const {currentPuzzle, previousPuzzle, nextPuzzle, saveDailyPuzzleState, savePuzzleState} = puzzleQueue
 	const [showBottomBar, setShowBottomBar] = useState(true)
@@ -166,7 +166,6 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 					{pressedPref === true && <Preferences user_id={user_id} difficulty={difficulty}
 						color={color} setDifficulty={setDifficulty} setColor={setColor}
 						failed={failed} setFailed={setFailed} theme={theme} setTheme={setTheme} opening={opening} setOpening={setOpening} showMessage={showMessage}/>}
-
 					<button onClick={handleOwnPuzzlesClick} className="own-puzzles-btn">Your Puzzles</button>
 				</div>}
 

@@ -148,9 +148,9 @@ const Preferences = ({user_id, difficulty, color, failed, theme, opening, setDif
 					<label className="labelling" >Theme / Opening </label>
 					<select className="selection" id="theme"
 						value={pressed} onChange={handlePressed}>
+						<option value="None">None</option>
 						<option value="Theme">Theme</option>
 						<option value="Opening">Opening</option>
-						<option value="None">None</option>
 					</select>
 					<br></br>
 				</div>

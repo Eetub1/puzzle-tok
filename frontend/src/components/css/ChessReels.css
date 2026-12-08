@@ -145,37 +145,11 @@ body,
 
 .hint-btn,
 .solution-btn,
-.comments-btn {
-  background: transparent;
-  color: var(--text);
-  border: 1px solid rgba(230, 226, 221, 0.4);
-  border-radius: 28px;
-  padding: 15px 30px;
-  font-size: 18px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-.own-puzzles-btn,
 .save-btn,
-.pref-btn {
-  background: transparent;
-  color: var(--text);
-  border: 1px solid rgba(230, 226, 221, 0.4);
-  border-radius: 12px;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  font-size: 18px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  margin-left: 10px;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.save-btn {
+.comments-btn,
+.friends-btn,
+.pref-btn,
+.own-puzzles-btn {
   background: transparent;
   color: var(--text);
   border: 1px solid rgba(230, 226, 221, 0.4);
@@ -184,7 +158,6 @@ body,
   font-size: 18px;
   font-weight: 600;
   cursor: pointer;
-  margin-bottom: 20px;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
@@ -236,6 +209,8 @@ body,
 .hint-btn:active,
 .solution-btn:hover,
 .solution-btn:active,
+.friends-btn:active,
+.friends-btn:hover,
 .comments-btn:hover,
 .comments-btn:active,
 .pref-btn:hover,
@@ -341,7 +316,8 @@ body,
 
   .hint-btn,
   .solution-btn,
-  .comments-btn {
+  .comments-btn,
+  .friends-btn {
     padding: 8px 12px;
     font-size: 13px;
   }

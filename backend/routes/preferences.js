@@ -12,10 +12,15 @@ const updatePreferences = async (user_id, color, difficulty, failed, theme) => {
     console.log('update_res:', update_res)
 }
 
-prefRouter.get("/", async (req, res) => {
-    const z = await pool.query(
-        'SELECT * FROM preferences;'
-    )
+prefRouter.get("/:id", async (req, res) => {
+    const user_id = req.params.id
+    
+    const z = await pool.query(`SELECT * FROM preferences WHERE user_id = $1`, [user_id])
+
+    if (z.rowCount === 0) {
+        return res.status(404).json({ error: "Preferences of this user not found" })
+    }
+
     res.status(200).json(JSON.stringify(z.rows[0]))
 })
 
