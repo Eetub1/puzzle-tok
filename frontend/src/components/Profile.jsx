@@ -204,7 +204,7 @@ const Profile = ({ showMessage, handleLogout, handleMenuClick, puzzleQueue}) => 
 
 			<Card id="account-card">
 				<Card.Header>
-					<h4>Account</h4>
+					<h3>Account Info</h3>
 				</Card.Header>
 				<Card.Body>
 					<div className="card-row">
@@ -231,7 +231,7 @@ const Profile = ({ showMessage, handleLogout, handleMenuClick, puzzleQueue}) => 
 
 			<Card id="friends-card">
 				<Card.Header>
-					<h4>Friends</h4>
+					<h3>Friends</h3>
 				</Card.Header>
 				<Card.Body>
 					<div id="friends-section">
@@ -280,7 +280,7 @@ const Profile = ({ showMessage, handleLogout, handleMenuClick, puzzleQueue}) => 
 
 			<Card id="received">
 				<Card.Header>
-					<h4>Puzzles From Friends</h4>
+					<h3>Puzzles From Friends</h3>
 				</Card.Header>
 
 				<Card.Body>
@@ -298,7 +298,7 @@ const Profile = ({ showMessage, handleLogout, handleMenuClick, puzzleQueue}) => 
 
 			<Card id="sent">
 				<Card.Header>
-					<h4>Puzzles Sent To Friends</h4>
+					<h3>Puzzles Sent To Friends</h3>
 				</Card.Header>
 
 				<Card.Body>
@@ -316,7 +316,7 @@ const Profile = ({ showMessage, handleLogout, handleMenuClick, puzzleQueue}) => 
 
 			<Card id="puzzle-stats-card">
 				<Card.Header>
-					<h4>Puzzle Stats</h4>
+					<h3>Puzzle Stats</h3>
 				</Card.Header>
 				<Card.Body>
 					<div className="card-row">
@@ -342,12 +342,12 @@ const Profile = ({ showMessage, handleLogout, handleMenuClick, puzzleQueue}) => 
 
 			<Card id="chess-accounts-card">
 				<Card.Header>
-					<h4>Chess Accounts</h4>
+					<h3>Chess Accounts</h3>
 				</Card.Header>
 
 				<Card.Body>
 					<div className="card-row">
-						<p>Connect your accounts so we can turn your games into puzzles. Create puzzles from your own games in Your Matches page.</p>
+						<p>Connect your accounts and turn your games into puzzles on Your Matches page.</p>
 					</div>
 
 					<div className="card-row">

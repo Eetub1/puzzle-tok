@@ -7,6 +7,10 @@
   flex-direction: column;
   gap: 20px;
   color: #e6e2dd;
+
+  --bg: #1f1c18;
+  --text: #e6e2dd;
+  --accent: #d4a373;
 }
 
 .profile-header {
@@ -23,6 +27,7 @@
 }
 
 #account-card, #chess-accounts-card, #puzzle-stats-card, #friends-card, #received, #sent {
+  border: 1px solid white;
   margin-top: 25px;
   width: min(600px, 90%);
   background-color: #1f1c18;
@@ -74,6 +79,7 @@
 .cool-btn {
   padding: 0px;
   margin-left: 10px;
+  text-decoration: none;
 }
 
 #your-friends-container, #received-invites-container {
@@ -95,6 +101,4 @@
   padding: 5px;
   margin-bottom: 12px;
   border-top: 2px solid white;
-  border-bottom: 2px solid white;
-  border-radius: 7px;
 }

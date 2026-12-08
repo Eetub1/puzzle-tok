@@ -191,7 +191,7 @@ const Matches = ({ showMessage }) => {
 
 				{filteredMatches.length !== 0 &&
 					<div id="generate-puzzles-section">
-						{generatingPuzzles ? <div>Generating puzzles...</div> : <Button onClick={handleGeneratePuzzles}>Generate puzzles from {filter}</Button>}
+						{generatingPuzzles ? <div>Generating puzzles...</div> : <Button id="generate-puzzles-btn" onClick={handleGeneratePuzzles}>Generate puzzles from {filter}</Button>}
 					</div>}
 
 				{renderMatches(filteredMatches)}
@@ -205,11 +205,11 @@ const renderMatch = match => {
 	const getGameOutcomeElement = outcome => {
 		switch (outcome) {
 			case "win":
-				return <div className="badge bg-success text-white">W</div>
+				return <div className="game-result-badge badge bg-success text-white">W</div>
 			case "loss":
-				return <div className="badge bg-danger text-white">L</div>
+				return <div className="game-result-badge badge bg-danger text-white">L</div>
 			default:
-				return <div className="badge bg-secondary text-white">D</div>
+				return <div className="game-result-badge badge bg-secondary text-white">D</div>
 		}
 	}
 

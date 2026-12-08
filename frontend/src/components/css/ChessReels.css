@@ -85,6 +85,12 @@ body,
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  scrollbar-gutter: stable; /* content doesn't shift to the left when scrollbar appears*/
+}
+
+.filter-buttons {
+  display: flex;
+  flex-direction: column;
 }
 
 .no-reels-content {
@@ -205,6 +211,8 @@ body,
 }
 
 /* Accent Highlight */
+.own-puzzles-btn:hover,
+.own-puzzles-btn:active,
 .hint-btn:hover,
 .hint-btn:active,
 .solution-btn:hover,
