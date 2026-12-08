@@ -53,6 +53,15 @@ CREATE TABLE friend_invitations (
     invitation_status varchar(8) /* pending, accepted or declined */
 );
 
+CREATE TABLE friend_sent_puzzles (
+    id                 bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    puzzle_id          text NOT NULL,
+    sender_username    text NOT NULL,
+    sender_id          bigint NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    receiver_id        bigint NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    receiver_username    text NOT NULL
+);
+
 CREATE TABLE email_verification_tokens (
     id         bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     user_id    bigint      NOT NULL REFERENCES users(id) ON DELETE CASCADE,

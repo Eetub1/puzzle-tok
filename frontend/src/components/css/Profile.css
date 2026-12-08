@@ -22,7 +22,7 @@
   margin: 0;
 }
 
-#account-card, #chess-accounts-card, #puzzle-stats-card, #friends-card {
+#account-card, #chess-accounts-card, #puzzle-stats-card, #friends-card, #received, #sent {
   margin-top: 25px;
   width: min(600px, 90%);
   background-color: #1f1c18;

@@ -1,13 +1,4 @@
-// Change wanted preference settings
-const prefChange = async preferences => {
-
-	//console.log('user id is service',preferences.user_id)
-	//console.log('color is service', preferences.color)
-	//console.log('difficulty is service', preferences.difficulty)
-	//console.log('failed service', preferences.failed)
-	// console.log('theme service', preferences.theme)
-	// console.log('opening service', preferences.opening)
-
+const prefChange = async (preferences) => {
 	const response = await fetch(`/api/user/preferences`, {
 		method: "POST",
 		headers: { "Content-Type": "application/json" },
@@ -16,27 +7,37 @@ const prefChange = async preferences => {
 	const data = await response.json()
 
 	if (!response.ok) {
-		throw new Error(`Saving prefences failed: ${data.error}`)
+		throw new Error(`Saving preferences failed: ${data.error}`)
 	}
 
 	return data
 }
 
-const getInitialPreferences = async (response) => {
-	response = await fetch(`/api/user/preferences`)
+const getInitialPreferences = async (user_id) => {
+	const response = await fetch(`/api/user/preferences/${user_id}`, {
+		method: "GET",
+		headers: {
+			"Content-Type": "application/json",},
+	})
+	const json = await response.json()
+	console.log('jason', json)
+
+	const data = JSON.parse(json)
+
 	if (!response.ok) {
 		throw new Error("Failed to fetch preferences")
 	}
-	const json = await response.json()
-	// console.log("jason:", json)
-	const data = JSON.parse(json)
-	//console.log('service data: ',data, data["color"])
+
+	//console.log('color serv2', data.color)
+	//console.log('color serv', data['color'])
+
 	return {
-		color : data.color,
-		difficulty : data.difficulty,
-		failed : data.failed,
-		theme : data.theme,
+		color: data.color,
+		difficulty: data.difficulty,
+		failed: data.failed,
+		theme: data.theme,
+		opening: data.opening,
 	}
 }
 
-export {prefChange, getInitialPreferences}
+export { prefChange, getInitialPreferences }

@@ -3,9 +3,9 @@ import { Card, Button } from "react-bootstrap"
 import "./css/Profile.css"
 import { updateUserChessAccounts, getUserProfile } from "../services/userService"
 import { resendEmailVerification } from "../services/userService"
-import { searchUsers, sendFriendRequest, cancelInvite, getReceivedInvites, getFriends, acceptFriendInvite, declineFriendInvite } from "../services/friendService"
+import { searchUsers, sendFriendRequest, cancelInvite, getReceivedInvites, getFriends, acceptFriendInvite, declineFriendInvite, getFriendPuzzlesReceived, getFriendPuzzlesSent } from "../services/friendService"
 
-const Profile = ({ showMessage, handleLogout }) => {
+const Profile = ({ showMessage, handleLogout, handleMenuClick, puzzleQueue}) => {
 	const [lichess, setLichess] = useState("")
 	const [chessCom, setChessCom] = useState("")
 	const [profile, setProfile] = useState(null) // Contains username, email, verification status and chess account usernames
@@ -15,7 +15,8 @@ const Profile = ({ showMessage, handleLogout }) => {
 	const [relevantUsers, setRelevantUsers] = useState([]) // usernames found by search
 	const [friendInvites, setFriendInvites] = useState([])
 	const [friends, setFriends] = useState([])
-
+	const [fp_received, setFPReceived] = useState([])
+	const [fp_sent, setFPSent] = useState([])
 
 	useEffect(() => {
 		const fetchData = async () => {
@@ -30,6 +31,16 @@ const Profile = ({ showMessage, handleLogout }) => {
 
 				const friends = await getFriends()
 				setFriends(friends)
+
+				const received = await getFriendPuzzlesReceived()
+				setFPReceived(received)
+
+				const sent = await getFriendPuzzlesSent()
+				setFPSent(sent)
+
+				//console.log('friend puzzles RECEIVED!:', fp_received)
+				//console.log('friend puzzles SENT!:', fp_sent)
+
 			} catch (error) {
 				showMessage(error.message, true)
 			}
@@ -164,6 +175,28 @@ const Profile = ({ showMessage, handleLogout }) => {
 
 	// console.log("Friend invites: ", friendInvites)
 
+	// TODO: refactor to 1 func or something smart
+	const searchPuzzlesBySender = (id) => {
+
+		const filtered = (fp_received.filter( puzzle =>
+			puzzle.sender_id === id))
+
+		return filtered
+	}
+
+	const searchPuzzlesByReceiver = (id) => {
+
+		const filtered = (fp_sent.filter( puzzle =>
+			puzzle.receiver_id === id))
+
+		return filtered
+	}
+
+	const handleView = (puzzle_id) => {
+
+		puzzleQueue.setFirst(puzzle_id)
+		handleMenuClick("Puzzles")
+	}
 
 	return (
 		<div id="profile-page">
@@ -193,8 +226,6 @@ const Profile = ({ showMessage, handleLogout }) => {
 
 						{profile?.emailVerified ? <p className="text-success">Email verified</p> : <p className="text-warning">Email not verified</p>}
 					</div>
-
-
 				</Card.Body>
 			</Card>
 
@@ -242,6 +273,43 @@ const Profile = ({ showMessage, handleLogout }) => {
 								</div>
 							))}
 						</div>
+					</div>
+				</Card.Body>
+			</Card>
+
+
+			<Card id="received">
+				<Card.Header>
+					<h4>Puzzles From Friends</h4>
+				</Card.Header>
+
+				<Card.Body>
+					<div className="friends-section">
+						{fp_received.length > 0 ?
+							fp_received.map(fp => (
+								<div className="card-row" key={fp.id}>{fp.sender_username} ({searchPuzzlesBySender(fp.sender_id).length}) {fp.puzzle_id}
+									<Button onClick={() => handleView(fp.puzzle_id)}>View</Button>
+								</div>
+							)) :
+							<div>No puzzles from friends yet :(</div>}
+					</div>
+				</Card.Body>
+			</Card>
+
+			<Card id="sent">
+				<Card.Header>
+					<h4>Puzzles Sent To Friends</h4>
+				</Card.Header>
+
+				<Card.Body>
+					<div className="friends-section">
+						{fp_sent.length > 0 ?
+							fp_sent.map(fp => (
+								<div className="card-row" key={fp.id}>{fp.receiver_username} ({searchPuzzlesByReceiver(fp.receiver_id).length}) {fp.puzzle_id}
+									<Button onClick={() => handleView(fp.puzzle_id)}>View</Button>
+								</div>
+							)) :
+							<div>No puzzles sent to friends yet :(</div>}
 					</div>
 				</Card.Body>
 			</Card>

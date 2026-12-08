@@ -11,6 +11,7 @@ export function usePuzzleQueue({ menuOpen, difficulty, color, failed, theme, ope
 	const [puzzleQueue, setPuzzleQueue] = useState([])
 	const [puzzleMemory, setPuzzleMemory] = useState([])
 	const [dailyPuzzle, setDailyPuzzle] = useState(null)
+	const controller = new AbortController() //
 
 	// Set batch of puzzles in queue, or set first puzzle if !puzzle
 	function setBatch(puzzles) {
@@ -25,6 +26,45 @@ export function usePuzzleQueue({ menuOpen, difficulty, color, failed, theme, ope
 		setPuzzleQueue([...puzzleQueue, ...puzzles])
 	}
 
+
+	const setFirst = async puzzleId => {
+		const puzzle = await getPuzzleById(puzzleId, controller.signal)
+		console.log('CURRENT:', puzzle)
+		console.log('queue', puzzleQueue)
+		//setPuzzleQueue([puzzle, ...puzzleQueue])
+		setPuzzle(puzzle)
+	}
+
+	// Clear and filter new patch when preferences are saved
+	const RefilterQueue = async () => {
+
+		console.log('Cleared queue!')
+		setPuzzleQueue([])
+
+		/*
+		const newBatch = async () => {
+			try {
+				const batch = await Promise.all([
+					getBatch(controller.signal, difficulty, color, failed, theme, opening, user_id),
+				])
+
+				console.log('get batch FILTERED: ', batch)
+
+			} catch (error) {
+				if (error.name !== 'AbortError') { // Ignore abort errors
+					console.error(error)
+				}
+			}
+		}
+
+		setPuzzleQueue(newBatch())
+		console.log('new set batch', puzzleQueue)
+
+		return () => {
+			controller.abort() // Abort fetch if new batch is requested
+		}*/
+	}
+
 	// Fetch puzzles when menuOpen is "Puzzles" and queue is empty, or fetch daily puzzle when menuOpen is "DailyPuzzle"
 	useEffect(() => {
 
@@ -32,7 +72,6 @@ export function usePuzzleQueue({ menuOpen, difficulty, color, failed, theme, ope
 			if (dailyPuzzle) {
 				return
 			}
-			const controller = new AbortController() //
 			const puzzleDaily = async () => {
 				try {
 					const [result, failedPuzzleIds] = await Promise.all([
@@ -62,15 +101,22 @@ export function usePuzzleQueue({ menuOpen, difficulty, color, failed, theme, ope
 				return
 			}
 			// Create AbortController to cancel fetch because strict mode calls useEffect twice in development
-			const controller = new AbortController()
+			//const controller = new AbortController()
+
 			const puzzleBatch = async () => {
-				try {
+				try { //TODO: separate failed / batch
 					const [batch, failedPuzzleIds] = await Promise.all([
 						getBatch(controller.signal, difficulty, color, failed, theme, opening, user_id),
 						getFailedPuzzles(controller.signal),
 					])
 
 					console.log('get batch: ', batch)
+
+					/*
+					if (!controller.signal.aborted) {
+						setBatch(batch)
+						console.log(failedPuzzleIds)
+					}*/
 
 					const failedPuzzles = await Promise.all(
 						failedPuzzleIds.map(puzzleId => getPuzzleById(puzzleId, controller.signal))
@@ -89,6 +135,7 @@ export function usePuzzleQueue({ menuOpen, difficulty, color, failed, theme, ope
 				}
 			}
 
+			console.log("current quque", puzzleQueue)
 			puzzleBatch()
 			return () => {
 				controller.abort() // Abort fetch if new batch is requested
@@ -163,5 +210,7 @@ export function usePuzzleQueue({ menuOpen, difficulty, color, failed, theme, ope
 		handlePreviousPuzzle,
 		saveDailyPuzzleState,
 		savePuzzleState,
+		setFirst,
+		RefilterQueue
 	}
 }

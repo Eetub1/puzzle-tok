@@ -5,7 +5,7 @@ import { openings } from "../openings.js"
 import { Button } from "react-bootstrap"
 import "./css/Preferences.css"
 
-const Preferences = ({user_id, difficulty, color, failed, theme, opening, setDifficulty, setColor, setFailed, setTheme, setOpening, showMessage}) => {
+const Preferences = ({user_id, difficulty, color, failed, theme, opening, setDifficulty, setColor, setFailed, setTheme, setOpening, showMessage, puzzleQueue}) => {
 	const [pressed, setPressed] = useState("")
 	const [relevantThemes, setRelevantThemes] = useState([])
 	const [relevantOpenings, setRelevantOpenings] = useState([])
@@ -16,6 +16,7 @@ const Preferences = ({user_id, difficulty, color, failed, theme, opening, setDif
 		event.preventDefault()
 
 		try {
+			puzzleQueue.RefilterQueue()
 			const data = await prefChange({ color, difficulty, failed, theme, opening, user_id })
 			console.log('pref jsx data!:', data)
 			showMessage('Preferences saved succesfully')
@@ -29,7 +30,7 @@ const Preferences = ({user_id, difficulty, color, failed, theme, opening, setDif
 
 	const handlePressed = async event => {
 
-		console.log('pressed:', event.target.value)
+		//console.log('pressed:', event.target.value)
 		setPressed(event.target.value)
 
 		if (event.target.value === 'Theme') {
@@ -72,11 +73,11 @@ const Preferences = ({user_id, difficulty, color, failed, theme, opening, setDif
 
 	const comp_map = {
 		'Theme':
-		<div>
+		<div className="theme-container">
 			<input type="text" value={themeText} onChange={handleThemeSearch} className="theme-input"/>
 			<br></br>
 
-			{relevantThemes.length > 0 && themeText.length > 2 ?
+			{relevantThemes.length > 0 && themeText.length > 0 ?
 				relevantThemes.map(theme => (
 					<div key={theme} className="search-row"> {theme}
 						<Button onClick={() => handleThemeSelect(theme)} className="search-button">Choose</Button>
@@ -88,11 +89,11 @@ const Preferences = ({user_id, difficulty, color, failed, theme, opening, setDif
 		</div>,
 
 		'Opening':
-		<div>
+		<div className="opening-container">
 			<input type="text" value={openingText} onChange={handleOpeningSearch} className="opening-input"></input>
 			<br></br>
 
-			{relevantOpenings.length > 0 && openingText.length > 3 ?
+			{relevantOpenings.length > 0 && openingText.length > 0 ?
 				relevantOpenings.map(opening => (
 					<div key={opening} className="search-row"> {opening}
 						<Button onClick={() => handleOpeningSelect(opening)} className="search-button">Choose</Button>
@@ -138,19 +139,20 @@ const Preferences = ({user_id, difficulty, color, failed, theme, opening, setDif
 					<label className="labelling" >Failed </label>
 					<select className="selection" id="failed"
 						value={failed} onChange={(event) => setFailed(event.target.value)}>
-						<option value="normal">Normal</option>
-						<option value="failed">Failed</option>
+						<option value="normal">No failed</option>
+						<option value="failed">Include failed</option>
+						<option value="only">Only failed</option>
 					</select>
 					<br></br>
 				</div>
 
 				<div className="filter-row">
-					<label className="labelling" >Angle </label>
+					<label className="labelling" >Theme / Opening </label>
 					<select className="selection" id="theme"
 						value={pressed} onChange={handlePressed}>
+						<option value="None">None</option>
 						<option value="Theme">Theme</option>
 						<option value="Opening">Opening</option>
-						<option value="None">None</option>
 					</select>
 					<br></br>
 				</div>
