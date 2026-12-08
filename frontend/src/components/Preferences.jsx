@@ -16,7 +16,7 @@ const Preferences = ({user_id, difficulty, color, failed, theme, opening, setDif
 		event.preventDefault()
 
 		try {
-			puzzleQueue.RefilterQueue()
+			await puzzleQueue.refilterQueue()
 			const data = await prefChange({ color, difficulty, failed, theme, opening, user_id })
 			console.log('pref jsx data!:', data)
 			showMessage('Preferences saved succesfully')

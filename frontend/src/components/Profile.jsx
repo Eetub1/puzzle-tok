@@ -173,8 +173,6 @@ const Profile = ({ showMessage, handleLogout, handleMenuClick, puzzleQueue}) => 
 		}
 	}
 
-	// console.log("Friend invites: ", friendInvites)
-
 	// TODO: refactor to 1 func or something smart
 	const searchPuzzlesBySender = (id) => {
 
