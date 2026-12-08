@@ -35,6 +35,13 @@ export function usePuzzleQueue({ menuOpen, difficulty, color, failed, theme, ope
 		setPuzzle(puzzle)
 	}
 
+	// Clear and filter new patch when preferences are saved
+	const RefilterQueue = async () => {
+
+		console.log('Cleared queue!')
+		setPuzzleQueue([])
+	}
+
 	// Fetch puzzles when menuOpen is "Puzzles" and queue is empty, or fetch daily puzzle when menuOpen is "DailyPuzzle"
 	useEffect(() => {
 
@@ -71,7 +78,7 @@ export function usePuzzleQueue({ menuOpen, difficulty, color, failed, theme, ope
 				return
 			}
 			// Create AbortController to cancel fetch because strict mode calls useEffect twice in development
-			const controller = new AbortController()
+			//const controller = new AbortController()
 
 			const puzzleBatch = async () => {
 				try { //TODO: separate failed / batch
@@ -80,7 +87,7 @@ export function usePuzzleQueue({ menuOpen, difficulty, color, failed, theme, ope
 						getFailedPuzzles(controller.signal),
 					])
 
-					//console.log('get batch: ', batch)
+					console.log('get batch: ', batch)
 
 					const failedPuzzles = await Promise.all(
 						failedPuzzleIds.map(puzzleId => getPuzzleById(puzzleId, controller.signal))
@@ -99,12 +106,13 @@ export function usePuzzleQueue({ menuOpen, difficulty, color, failed, theme, ope
 				}
 			}
 
+			console.log("current queue", puzzleQueue)
 			puzzleBatch()
 			return () => {
 				controller.abort() // Abort fetch if new batch is requested
 			}
 		}
-	}, [puzzleQueue.length, menuOpen, dailyPuzzle, color, difficulty, failed])
+	}, [puzzleQueue.length, menuOpen, dailyPuzzle])
 
 	// Handle moving to next puzzle in queue
 	function handleNextPuzzle(savedState) {
@@ -173,6 +181,7 @@ export function usePuzzleQueue({ menuOpen, difficulty, color, failed, theme, ope
 		handlePreviousPuzzle,
 		saveDailyPuzzleState,
 		savePuzzleState,
-		setFirst
+		setFirst,
+		RefilterQueue
 	}
 }

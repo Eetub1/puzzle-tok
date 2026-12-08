@@ -5,7 +5,7 @@ import { openings } from "../openings.js"
 import { Button } from "react-bootstrap"
 import "./css/Preferences.css"
 
-const Preferences = ({user_id, difficulty, color, failed, theme, opening, setDifficulty, setColor, setFailed, setTheme, setOpening, showMessage}) => {
+const Preferences = ({user_id, difficulty, color, failed, theme, opening, setDifficulty, setColor, setFailed, setTheme, setOpening, showMessage, puzzleQueue}) => {
 	const [pressed, setPressed] = useState("")
 	const [relevantThemes, setRelevantThemes] = useState([])
 	const [relevantOpenings, setRelevantOpenings] = useState([])
@@ -16,6 +16,7 @@ const Preferences = ({user_id, difficulty, color, failed, theme, opening, setDif
 		event.preventDefault()
 
 		try {
+			puzzleQueue.RefilterQueue()
 			const data = await prefChange({ color, difficulty, failed, theme, opening, user_id })
 			console.log('pref jsx data!:', data)
 			showMessage('Preferences saved succesfully')
@@ -29,7 +30,7 @@ const Preferences = ({user_id, difficulty, color, failed, theme, opening, setDif
 
 	const handlePressed = async event => {
 
-		console.log('pressed:', event.target.value)
+		//console.log('pressed:', event.target.value)
 		setPressed(event.target.value)
 
 		if (event.target.value === 'Theme') {

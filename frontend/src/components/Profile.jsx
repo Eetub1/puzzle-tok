@@ -38,8 +38,8 @@ const Profile = ({ showMessage, handleLogout, handleMenuClick, puzzleQueue}) => 
 				const sent = await getFriendPuzzlesSent()
 				setFPSent(sent)
 
-				console.log('friend puzzles RECEIVED!:', fp_received)
-				console.log('friend puzzles SENT!:', fp_sent)
+				//console.log('friend puzzles RECEIVED!:', fp_received)
+				//console.log('friend puzzles SENT!:', fp_sent)
 
 			} catch (error) {
 				showMessage(error.message, true)

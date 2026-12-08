@@ -165,7 +165,7 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 					<button onClick={() => setPressedPref(!pressedPref)} className="pref-btn"> 三  Filters </button>
 					{pressedPref === true && <Preferences user_id={user_id} difficulty={difficulty}
 						color={color} setDifficulty={setDifficulty} setColor={setColor}
-						failed={failed} setFailed={setFailed} theme={theme} setTheme={setTheme} opening={opening} setOpening={setOpening} showMessage={showMessage}/>}
+						failed={failed} setFailed={setFailed} theme={theme} setTheme={setTheme} opening={opening} setOpening={setOpening} showMessage={showMessage} puzzleQueue={puzzleQueue}/>}
 					<button onClick={handleOwnPuzzlesClick} className="own-puzzles-btn">Your Puzzles</button>
 				</div>}
 
