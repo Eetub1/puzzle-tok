@@ -89,6 +89,8 @@ body,
 }
 
 .filter-buttons {
+  position: absolute; /* fixes a bug where the puzzleboard is not centered properly */
+  z-index: 10;
   display: flex;
   flex-direction: column;
 }

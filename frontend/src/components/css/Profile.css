@@ -29,7 +29,6 @@
 #account-card, #chess-accounts-card, #puzzle-stats-card, #friends-card, #received, #sent {
   border: 1px solid white;
   margin-top: 25px;
-  width: min(600px, 90%);
   background-color: #1f1c18;
   color: #e6e2dd;
 }
