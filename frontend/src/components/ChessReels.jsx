@@ -5,24 +5,32 @@ import ChessBoard from "./chessboard/ChessBoard.jsx"
 import Profile from "./Profile.jsx"
 import Preferences from "./Preferences.jsx"
 import Comments from "./Comments.jsx"
-import "./ChessReels.css"
-import { useNavigate } from "react-router-dom"
+import OwnPuzzles from "./chessboard/OwnPuzzles.jsx"
+import "./css/ChessReels.css"
+import FriendBar from "./FriendBar.jsx"
 import { usePuzzleReels } from "../hooks/usePuzzleReels.js"
 import { usePuzzleQueue } from "../hooks/usePuzzleQueue.js"
-import { getStreak } from "../services/userService.js"
+import { getStreak, getOwnPuzzles } from "../services/userService.js"
 import { usePreference } from "../hooks/usePreference.js"
 import { getUserProfile } from "../services/userService.js"
+import EvalBar from './chessboard/EvalBar.jsx'
 import Matches from "./Matches.jsx"
 
-const ChessReels = ({ handleLogout, showMessage, setMessage, user_id }) => {
+const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 	const [menuOpen, setMenuOpen] = useState("DailyPuzzle")
-	const {difficulty, color, failed, theme, opening, setDifficulty, setColor, setFailed, setTheme, setOpening} = usePreference()
+	const {difficulty, color, failed, theme, opening, setDifficulty, setColor, setFailed, setTheme, setOpening} = usePreference(user_id)
 	const puzzleQueue = usePuzzleQueue({menuOpen, difficulty, color, failed, theme, opening, user_id})
 	const {currentPuzzle, previousPuzzle, nextPuzzle, saveDailyPuzzleState, savePuzzleState} = puzzleQueue
 	const [showBottomBar, setShowBottomBar] = useState(true)
 	const [showScrollControls, setShowScrollControls] = useState(false)
 	const [showMoveControls, setShowMoveControls] = useState(true)
 	const [playerRating, setPlayerRating] = useState(null)
+	const [showFriendBar, setshowFriendBar] = useState(false)
+
+	const handleFriendPress = () => {
+		setshowFriendBar(!showFriendBar)
+		//console.log('show friend:', showFriendBar)
+	}
 
 	const [pressedPref, setPressedPref] = useState(false)
 
@@ -64,8 +72,6 @@ const ChessReels = ({ handleLogout, showMessage, setMessage, user_id }) => {
 	const puzzleCleared = clearedFen !== null && clearedFen === currentPuzzle?.fen
 	const commentsOpen = puzzleCleared && commentsFen === currentPuzzle?.fen
 
-	const navigate = useNavigate()
-
 	const {
 		isPuzzlesMenu,
 		slideIndex,
@@ -86,6 +92,11 @@ const ChessReels = ({ handleLogout, showMessage, setMessage, user_id }) => {
 		setMenuOpen(clickedOption)
 
 		switch (clickedOption) {
+			case "OwnPuzzles":
+				setShowBottomBar(true)
+				setShowScrollControls(false)
+				setShowMoveControls(false)
+				break
 			case "YourMatches":
 				setShowBottomBar(false)
 				setShowScrollControls(false)
@@ -118,6 +129,24 @@ const ChessReels = ({ handleLogout, showMessage, setMessage, user_id }) => {
 		}
 	}
 
+	const [ownPuzzles, setOwnPuzzles] = useState(null)
+	const handleOwnPuzzlesClick = async () => {
+		try {
+			const data = await getOwnPuzzles()
+
+			if (data.length === 0) {
+				showMessage("No puzzles yet. Generate them from your games on the Your Matches page.")
+				return
+			}
+
+			handleMenuClick("OwnPuzzles")
+			setOwnPuzzles(data)
+		} catch (error) {
+			showMessage(error.message, true)
+		}
+	}
+
+
 	return (
 		<div className="chess-reels">
 			<div className="top-bar">
@@ -127,17 +156,17 @@ const ChessReels = ({ handleLogout, showMessage, setMessage, user_id }) => {
 					<Dropdown.Item active={menuOpen === "Openings"} onClick={() => handleMenuClick("Openings")}>Openings</Dropdown.Item>
 					<Dropdown.Item active={menuOpen === "DailyPuzzle"} onClick={() => handleMenuClick("DailyPuzzle")}>Daily Puzzle</Dropdown.Item>
 				</Dropdown.Menu>
-				<button onClick={() => navigate("/profile")} className="profile-btn" aria-label="Profile">👤</button>
 				<button onClick={() => handleMenuClick("Profile")} className="profile-btn" aria-label="Profile">👤</button>
 			</div>
 
 			<div className="content-row">
 
 				{menuOpen === "Puzzles" && <div className="filter-buttons">
-					<button onClick={() => setPressedPref(!pressedPref)} className="pref-btn">Filter puzzles</button>
+					<button onClick={() => setPressedPref(!pressedPref)} className="pref-btn"> 三  Filters </button>
 					{pressedPref === true && <Preferences user_id={user_id} difficulty={difficulty}
 						color={color} setDifficulty={setDifficulty} setColor={setColor}
-						failed={failed} setFailed={setFailed} theme={theme} setTheme={setTheme} opening={opening} setOpening={setOpening} showMessage={showMessage}/>}
+						failed={failed} setFailed={setFailed} theme={theme} setTheme={setTheme} opening={opening} setOpening={setOpening} showMessage={showMessage} puzzleQueue={puzzleQueue}/>}
+					<button onClick={handleOwnPuzzlesClick} className="own-puzzles-btn">Your Puzzles</button>
 				</div>}
 
 				{isPuzzlesMenu ? (
@@ -164,15 +193,29 @@ const ChessReels = ({ handleLogout, showMessage, setMessage, user_id }) => {
 				) : (
 					<div className={`other-content${menuOpen === "DailyPuzzle" || menuOpen === "Openings" ? " no-reels-content" : ""}`}>
 						{menuOpen === "DailyPuzzle" && (currentPuzzle ? <PuzzleBoard key={currentPuzzle.fen} ref={boardRef} puzzle={currentPuzzle} onEnded={handleEnded} streak={streak} playerRating={playerRating} /> : <p>Loading puzzle...</p>)}
-						{menuOpen === "Openings" && <ChessBoard ref={boardRef}/>}
+						{menuOpen === "Openings" && (
+							<ChessBoard
+								ref={boardRef}
+								showEvalBar={true}
+								evalScore={0}
+								mateIn={null}
+							/>
+						)}
 						{menuOpen === "YourMatches" && <Matches showMessage={showMessage}/>}
-						{menuOpen === "Profile" && <Profile showMessage={showMessage} handleLogout={handleLogout}/>}
+						{menuOpen === "Profile" && <Profile showMessage={showMessage} handleLogout={handleLogout} handleMenuClick={handleMenuClick} puzzleQueue={puzzleQueue}/>}
+						{menuOpen === "OwnPuzzles" && <OwnPuzzles boardRef={boardRef} showMessage={showMessage} ownPuzzles={ownPuzzles}></OwnPuzzles>}
 					</div>
 				)}
 
 				{isPuzzlesMenu && puzzleCleared && commentsOpen && (
 					<aside className="comments-panel">
 						<Comments puzzleId={currentPuzzle.puzzle?.id ?? currentPuzzle.id}/>
+					</aside>
+				)}
+
+				{isPuzzlesMenu && puzzleCleared && showFriendBar && (
+					<aside className="friends-panel">
+						<FriendBar user_id={user_id} puzzle_id={currentPuzzle.puzzle?.id ?? currentPuzzle.id} showMessage={showMessage} username={username}/>
 					</aside>
 				)}
 
@@ -188,7 +231,10 @@ const ChessReels = ({ handleLogout, showMessage, setMessage, user_id }) => {
 					<button onClick={() => boardRef.current?.giveHint()} className="hint-btn">Hint</button>
 					<button onClick={() => boardRef.current?.giveSolution()} className="solution-btn">Solution</button>
 					{isPuzzlesMenu && puzzleCleared && (
-						<button onClick={() => setCommentsFen(commentsOpen ? null : currentPuzzle.fen)} className="comments-btn">💬 Comments</button>
+						<>
+							<button onClick={() => setCommentsFen(commentsOpen ? null : currentPuzzle.fen)} className="comments-btn">💬 Comments</button>
+							<button onClick={handleFriendPress} className="friends-btn">✉️ Send to Friend</button>
+						</>
 					)}
 				</div>}
 

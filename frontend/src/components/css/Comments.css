@@ -1,11 +1,49 @@
-.comments {
-	width: 100%;
+.comments,
+.send-to-friends-bar {
+	min-width: 100%;
 	text-align: left;
 }
 
-.comments-title {
-	font-size: 1rem;
+.comments-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
 	margin-bottom: 8px;
+}
+
+.comments-title,
+.send-to-friends-bar {
+	max-width: 65vh;
+	overflow: scroll;
+}
+
+.friend-row, .send-button {
+	justify-content: space-between;
+	margin-right: 1em;
+	margin-left: 1em;
+	margin-bottom: 5px;
+	border-top: 2px solid white;
+	border-bottom: 2px solid white;
+}
+
+.comments-title,
+.friends-title {
+	font-size: 1rem;
+	margin: 0;
+}
+
+.comments-close {
+	background: none;
+	border: none;
+	color: inherit;
+	font-size: 1rem;
+	opacity: 0.6;
+	cursor: pointer;
+	padding: 2px 6px;
+}
+
+.comments-close:hover {
+	opacity: 1;
 }
 
 .comments-form {

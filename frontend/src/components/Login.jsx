@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
 import { login } from "../services/authService"
-import "./Auth.css"
+import "./css/Auth.css"
 
 const Login = ({ setMessage, setUser }) => {
 	const [username, setUsername] = useState("")
@@ -28,7 +28,7 @@ const Login = ({ setMessage, setUser }) => {
 	return (
 		<div className="auth-page">
 			<div className="auth-card">
-				<h2>Welcome Back</h2>
+				<h2>Welcome!</h2>
 
 				<form className="auth-form" onSubmit={handleSubmit}>
 					<div className="input-group">

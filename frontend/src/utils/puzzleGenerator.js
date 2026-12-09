@@ -15,7 +15,7 @@ const toCentipawns = result => {
 
 const generatePuzzles = async matches => {
 	const candidates = findCandidates(matches)
-	console.log(`${candidates.length} candidate positions found`)
+	// console.log(`${candidates.length} candidate positions found`)
 
 	const engine = createEngine()
 

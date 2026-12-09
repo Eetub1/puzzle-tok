@@ -1,7 +1,7 @@
 import { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { signup } from "../services/authService"
-import "./Auth.css"
+import "./css/Auth.css"
 
 const Signup = ({ setMessage }) => {
 	const [username, setUsername] = useState("")

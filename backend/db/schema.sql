@@ -30,6 +30,15 @@ CREATE TABLE own_puzzles (
     UNIQUE (user_id, game_id, move_count)
 );
 
+CREATE TABLE analyzed_games (
+    user_id     bigint      NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    source      text        NOT NULL,
+    game_id     text        NOT NULL,
+    analyzed_at timestamptz NOT NULL DEFAULT now(),
+
+    PRIMARY KEY (user_id, source, game_id)
+);
+
 /* connects two people as friends */
 CREATE TABLE friend_relations (
     id       bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -42,6 +51,15 @@ CREATE TABLE friend_invitations (
     requester_id      bigint NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     addressee_id      bigint NOT NULL REFERENCES users(id) ON DELETE CASCADE,
     invitation_status varchar(8) /* pending, accepted or declined */
+);
+
+CREATE TABLE friend_sent_puzzles (
+    id                 bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    puzzle_id          text NOT NULL,
+    sender_username    text NOT NULL,
+    sender_id          bigint NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    receiver_id        bigint NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    receiver_username    text NOT NULL
 );
 
 CREATE TABLE email_verification_tokens (
