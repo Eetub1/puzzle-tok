@@ -16,6 +16,7 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 	streak,
 	playerRating,
 	onCleared,
+	onSolvedChange,
 	isOwnPuzzle = false,
 	ownPuzzleInfoText}, ref) {
 
@@ -66,6 +67,10 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 	useEffect(() => {
 		if (isOwnPuzzle) {
 			return
+		}
+
+		if (!preview) {
+			onSolvedChange?.(puzzleStatus === 'solved')
 		}
 
 		if (puzzleStatus === 'solved' && !preview) {
