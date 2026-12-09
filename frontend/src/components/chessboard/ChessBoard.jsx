@@ -179,7 +179,7 @@ const ChessBoard = forwardRef(function ChessBoard({ showEvalBar = false, boardOr
 
 	return (
 	//Render the chessboard with handlers.
-		<div style={{ display: 'flex', alignItems: 'stretch' }}>
+		<div className="chessboard-with-eval" style={{ display: 'flex', alignItems: 'stretch' }}>
 			{showEvalBar && (
 				<EvalBar
 					evalScore={evalScore}
