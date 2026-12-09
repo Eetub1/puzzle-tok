@@ -16,7 +16,7 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 	streak,
 	playerRating,
 	onCleared,
-	onSolvedChange,
+	onPuzzleResultChange,
 	isOwnPuzzle = false,
 	ownPuzzleInfoText}, ref) {
 
@@ -69,10 +69,6 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 			return
 		}
 
-		if (!preview) {
-			onSolvedChange?.(puzzleStatus === 'solved')
-		}
-
 		if (puzzleStatus === 'solved' && !preview) {
 			onCleared?.(puzzle) // Unlocks the comments once the puzzle has been cleared
 		}
@@ -88,6 +84,10 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 			})
 		}
 	}, [puzzleStatus])
+
+	useEffect(() => {
+		onPuzzleResultChange?.({ solved: puzzleStatus === 'solved', failed: attemptFailed })
+	}, [onPuzzleResultChange, puzzleStatus, attemptFailed])
 
 	// Move back in puzzle
 	function moveBack() {
@@ -178,6 +178,7 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 		moveForward,
 		giveHint,
 		giveSolution,
+		handleRetry,
 		getPuzzleState: () => ({
 			fen: game.fen(),
 			lastMove,
@@ -476,7 +477,7 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 				puzzleStatus={puzzleStatus}
 				moveFeedback={moveFeedback}
 				attemptFailed={attemptFailed}
-				handleRetry={handleRetry}
+				handleRetry={!preview && !onPuzzleResultChange ? handleRetry : undefined}
 				streak={streak}
 				playerRating={playerRating}
 				ratingChange={ratingChange}

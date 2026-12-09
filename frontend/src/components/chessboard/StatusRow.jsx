@@ -70,10 +70,10 @@ function StatusRow({ puzzle,
 				)}
 			</div>
 			
-			{(!isSolved && attemptFailed) && (
+			{handleRetry && !isSolved && attemptFailed && (
 				<button id="puzzle-retry-button" className='puzzle-retry-button' onClick={handleRetry} aria-label="Retry">↻ Retry</button>
 			)}
-			{isSolved && (
+			{handleRetry && isSolved && (
 				<button id={attemptFailed ? "puzzle-retry-button" : "puzzle-retry-button-solved"} className='puzzle-retry-button' onClick={handleRetry} aria-label="Again">↻ Again</button>
 			)}
 			<span className={`puzzle-status-${resultStatus}`}>{resultText}</span>

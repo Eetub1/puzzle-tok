@@ -22,7 +22,7 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 	const puzzleQueue = usePuzzleQueue({menuOpen, difficulty, color, failed, theme, opening, user_id})
 	const {currentPuzzle, previousPuzzle, nextPuzzle, saveDailyPuzzleState, savePuzzleState} = puzzleQueue
 	const [showBottomBar, setShowBottomBar] = useState(true)
-	const [puzzleSolved, setPuzzleSolved] = useState(false)
+	const [{ solved: puzzleSolved, failed: puzzleFailed }, setPuzzleResult] = useState({ solved: false, failed: false })
 	const [showScrollControls, setShowScrollControls] = useState(false)
 	const [showMoveControls, setShowMoveControls] = useState(true)
 	const [playerRating, setPlayerRating] = useState(null)
@@ -218,7 +218,7 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 									: (<p>Loading puzzle...</p>)}
 							</div>
 							<div className="reels-slide">
-								{currentPuzzle ? (<PuzzleBoard key={currentPuzzle.fen} ref={boardRef} puzzle={currentPuzzle} preview={false} onEnded={handleEnded} streak={streak} playerRating={playerRating} onCleared={puzzle => setClearedFen(puzzle.fen)} onSolvedChange={setPuzzleSolved}/>)
+								{currentPuzzle ? (<PuzzleBoard key={currentPuzzle.fen} ref={boardRef} puzzle={currentPuzzle} preview={false} onEnded={handleEnded} streak={streak} playerRating={playerRating} onCleared={puzzle => setClearedFen(puzzle.fen)} onPuzzleResultChange={setPuzzleResult}/>)
 									: (<p>Loading puzzle...</p>)}
 							</div>
 							<div className="reels-slide">
@@ -229,7 +229,7 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 					</div>
 				) : (
 					<div className={`other-content${menuOpen === "DailyPuzzle" || menuOpen === "Openings" ? " no-reels-content" : ""}`}>
-						{menuOpen === "DailyPuzzle" && (currentPuzzle ? <PuzzleBoard key={currentPuzzle.fen} ref={boardRef} puzzle={currentPuzzle} onEnded={handleEnded} streak={streak} playerRating={playerRating} onSolvedChange={setPuzzleSolved} /> : <p>Loading puzzle...</p>)}
+						{menuOpen === "DailyPuzzle" && (currentPuzzle ? <PuzzleBoard key={currentPuzzle.fen} ref={boardRef} puzzle={currentPuzzle} onEnded={handleEnded} streak={streak} playerRating={playerRating} onPuzzleResultChange={setPuzzleResult} /> : <p>Loading puzzle...</p>)}
 						{menuOpen === "Openings" && (
 							<ChessBoard
 								ref={boardRef}
@@ -265,6 +265,11 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 			<div className="bottom-bar">
 				{showBottomBar &&
 				<div className="action-buttons">
+					{(isPuzzlesMenu || menuOpen === "DailyPuzzle") && currentPuzzle && (puzzleSolved || puzzleFailed) && (
+						<button className="puzzle-replay-btn" data-failed={puzzleFailed} onClick={() => boardRef.current?.handleRetry()}>
+							{puzzleSolved ? '↻ Again' : '↻ Retry'}
+						</button>
+					)}
 					{(!puzzleSolved || menuOpen === "OwnPuzzles") && (
 						<>
 							<button onClick={() => boardRef.current?.giveHint()} className="hint-btn">💡 Hint</button>
@@ -274,7 +279,7 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 					{isPuzzlesMenu && puzzleCleared && puzzleSolved && (
 						<>
 							<button onClick={() => setCommentsFen(commentsOpen ? null : currentPuzzle.fen)} className="comments-btn">Comments 💬</button>
-							<button onClick={handleFriendPress} className="friends-btn">Send to Friend ✉️</button>
+							<button onClick={handleFriendPress} className="friends-btn">Share ✉️</button>
 						</>
 					)}
 				</div>}
