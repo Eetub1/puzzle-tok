@@ -152,7 +152,13 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 	function handleTouchStart(event) {
 		swipeStart.current = null
 
-		if (event.touches.length !== 1 || event.target.closest('.chessboard-container')) {
+		const square = event.target.closest('[data-square]')
+
+		if (
+			event.touches.length !== 1 ||
+			(event.target.closest('.chessboard-container') &&
+				(!square || square.querySelector('[data-piece]')))
+		) {
 			return
 		}
 
