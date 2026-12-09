@@ -3,7 +3,7 @@ import { Card, Button } from "react-bootstrap"
 import "./css/Profile.css"
 import { updateUserChessAccounts, getUserProfile } from "../services/userService"
 import { resendEmailVerification } from "../services/userService"
-import { searchUsers, sendFriendRequest, cancelInvite, getReceivedInvites, getFriends, acceptFriendInvite, declineFriendInvite, getFriendPuzzlesReceived, getFriendPuzzlesSent } from "../services/friendService"
+import { searchUsers, sendFriendRequest, cancelInvite, getReceivedInvites, getFriends, acceptFriendInvite, declineFriendInvite, removeFriend, getFriendPuzzlesReceived, getFriendPuzzlesSent } from "../services/friendService"
 
 const Profile = ({ showMessage, handleLogout, handleMenuClick, puzzleQueue}) => {
 	const [lichess, setLichess] = useState("")
@@ -148,6 +148,16 @@ const Profile = ({ showMessage, handleLogout, handleMenuClick, puzzleQueue}) => 
 		}
 	}
 
+	const handleRemoveFriend = async friendId => {
+		try {
+			const result = await removeFriend(friendId)
+			setFriends(prev => prev.filter(friend => friend.id !== friendId))
+			showMessage(result.message || "Friend removed")
+		} catch (error) {
+			showMessage(error.message, true)
+		}
+	}
+
 
 	const handleAcceptInvite = async requesterId => {
 		console.log("Requester id: ", requesterId)
@@ -251,7 +261,9 @@ const Profile = ({ showMessage, handleLogout, handleMenuClick, puzzleQueue}) => 
 							<h5>Your Friends</h5>
 							{friends.length > 0 ?
 								friends.map(friend => (
-									<div className="user-row" key={friend.id}>{friend.username}</div>
+									<div className="user-row" key={friend.id}>{friend.username}
+										<Button variant="danger" onClick={() => handleRemoveFriend(friend.id)}>Remove</Button>
+									</div>
 								)) :
 								<div>No friends yet :(</div>}
 						</div>
@@ -382,7 +394,34 @@ const Profile = ({ showMessage, handleLogout, handleMenuClick, puzzleQueue}) => 
 
 				</Card.Body>
 			</Card>
+		<Card id="credits-card">
+				<Card.Header>
+					<h3>About &amp; Licenses</h3>
+				</Card.Header>
+				<Card.Body>
+					<details className="credits-details">
+						<summary className="credits-summary">View open-source credits</summary>
+						<div className="credits-body">
+							<p>
+								Built with React, React-Bootstrap, and Node.js/PostgreSQL (MIT / PostgreSQL License).
+							</p>
+							<p>
+								Chess logic and board rendering powered by <strong>chess.js</strong> (BSD-2-Clause) and{" "}
+								<strong>react-chessboard</strong> (MIT).
+							</p>
+							<p>
+								Engine analysis powered by <strong>Stockfish</strong> (licensed under{" "}
+								<a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noreferrer">
+									GPL-3.0
+								</a>
+								). Puzzle data courtesy of <strong>Lichess</strong> (CC0).
+							</p>
+						</div>
+					</details>
+				</Card.Body>
+			</Card>
 		</div>
+
 	)
 }
 
