@@ -146,6 +146,36 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 		}
 	}
 
+	const swipeStart = useRef(null)
+
+	function handleTouchStart(event) {
+		swipeStart.current = null
+
+		if (event.touches.length !== 1 || event.target.closest('.chessboard-container')) {
+			return
+		}
+
+		const { clientX, clientY } = event.touches[0]
+		swipeStart.current = { clientX, clientY }
+	}
+
+	function handleTouchEnd(event) {
+		const start = swipeStart.current
+		swipeStart.current = null
+		if (!start) return
+
+		const touch = event.changedTouches[0]
+		const dx = touch.clientX - start.clientX
+		const dy = touch.clientY - start.clientY
+
+		if (Math.abs(dy) < 50 || Math.abs(dy) <= Math.abs(dx)) return
+
+		if (dy < 0) {
+			goNext()
+		} else {
+			goPrev()
+		}
+	}
 
 	return (
 		<div className="chess-reels">
@@ -170,7 +200,7 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 				</div>}
 
 				{isPuzzlesMenu ? (
-					<div className="reels-container" onWheel={handleWheel}>
+					<div className="reels-container" onWheel={handleWheel} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd} >
 						<div
 							className={`reels-slides${transition ? " reels-slides-animated" : ""}`}
 							style={{ transform: `translateY(-${slideIndex * 100}%)` }}

@@ -79,12 +79,22 @@ body,
   min-height: 0;
 }
 
+@media (min-width: 769px) {
+  .content-row > .filter-buttons {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+  }
+}
+
 .other-content {
   position: relative;
   display: flex;
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  scrollbar-width: none;
 }
 
 .no-reels-content {

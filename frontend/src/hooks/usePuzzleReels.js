@@ -49,9 +49,6 @@ export function usePuzzleReels({ menuOpen, handleNextPuzzle, handlePreviousPuzzl
 		setTransition(false)
 		setSlideIndex(1)
 		setAnimating(false)
-		requestAnimationFrame(() => {
-			setTransition(true)
-		})
 		releaseAfterSilence()
 	}
 
@@ -79,12 +76,13 @@ export function usePuzzleReels({ menuOpen, handleNextPuzzle, handlePreviousPuzzl
 		}, 100)
 	}
 
-	return { isPuzzlesMenu,
+	return { 
+		isPuzzlesMenu,
 		slideIndex,
 		transition,
 		goNext,
 		goPrev,
 		handleTrackTransitionEnd,
-		handleWheel
+		handleWheel,
 	}
 }
