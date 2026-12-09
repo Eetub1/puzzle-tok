@@ -192,13 +192,13 @@ const ChessBoard = forwardRef(function ChessBoard({ showEvalBar = false, boardOr
 					options={{
 						position: game.fen(), // FEN representing current game state
 						boardOrientation, // Board orientation ('white' or 'black')
-						alphaNotationStyle: {fontSize: '1.2rem'}, // Font size for square notation
+						alphaNotationStyle: { fontSize: 'clamp(0.65rem, 3vw, 1.2rem)' }, // Font size for square notation
 						boardStyle: { borderRadius: '10px'}, // Board style with rounded corners
 						onPieceDrag, // Handle piece drag events
 						onPieceDrop,  // Handle piece drop events
 						onSquareClick, // Handle square click events
 						canDragPiece,  // Determine if piece can be dragged
-						numericNotationStyle: {fontSize: '1.2rem'}, // Font size for numeric notation
+						numericNotationStyle: { fontSize: 'clamp(0.65rem, 3vw, 1.2rem)' }, // Font size for numeric notation
 						squareStyles: getSquareStyles(game, selectedSquare, lastMove), // Apply styles to squares
 					}}
 				/>

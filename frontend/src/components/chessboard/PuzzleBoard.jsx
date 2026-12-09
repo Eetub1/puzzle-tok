@@ -482,7 +482,7 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 				<Chessboard
 					options={{
 						position: game.fen(), // FEN representing current game state
-						alphaNotationStyle: {fontSize: '1.2rem'}, // Font size for square notation
+						alphaNotationStyle: { fontSize: 'clamp(0.65rem, 3vw, 1.2rem)' }, // Font size for square notation
 						boardOrientation: playerColor === 'w' ? 'white' : 'black', // Board orientation based on player's color
 						boardStyle: { borderRadius: '10px'}, // Board style with rounded corners
 						onPieceDrag, // Handle piece drag events
@@ -491,9 +491,9 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 						onPieceDrop,  // Handle piece drop events
 						onSquareClick, // Handle square click events
 						canDragPiece,  // Determine if piece can be dragged
-						dragActivationDistance : { distance: 0}, // No drag activation distance
+						dragActivationDistance : { distance: 8}, // No drag activation distance
 						dropSquareStyle: {boxShadow: 'none'}, // Remove default style
-						numericNotationStyle: {fontSize: '1.2rem'}, // Font size for numeric notation
+						numericNotationStyle: { fontSize: 'clamp(0.65rem, 3vw, 1.2rem)' }, // Font size for numeric notation
 						squareStyles: getSquareStyles(game, selectedSquare, lastMove, hintSquare, hoveredSquare), // Apply styles to squares
 					}}
 				/>
