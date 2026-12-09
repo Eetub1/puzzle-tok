@@ -175,8 +175,9 @@ const saveOwnPuzzles = async (puzzles, analyzedGames) => {
 }
 
 
-const getOwnPuzzles = async () => {
-	const response = await fetch("/api/user/own-puzzles", {
+// If onlyUnsolved is false, fetch all own puzzles. Else fetch unsolved puzzles only
+const getOwnPuzzles = async (onlyUnsolved = false) => {
+	const response = await fetch(`/api/user/own-puzzles?onlyUnsolved=${onlyUnsolved}`, {
 		method: "GET",
 		headers: {"Authorization": `Bearer ${getToken()}`,},
 	})
@@ -186,6 +187,23 @@ const getOwnPuzzles = async () => {
 
 	if (!response.ok) {
 		throw new Error(`Couldn't fetch own puzzles: ${data.error}`)
+	}
+
+	return data
+}
+
+
+const markOwnPuzzleSolved = async puzzleId => {
+	const response = await fetch(`/api/user/own-puzzles/${puzzleId}/solved`, {
+		method: "POST",
+		headers: { "Authorization": `Bearer ${getToken()}` },
+	})
+	const data = await response.json()
+
+	isTokenValid(response.status)
+
+	if (!response.ok) {
+		throw new Error(`Couldn't save the puzzle as solved: ${data.error}`)
 	}
 
 	return data
@@ -203,5 +221,6 @@ export {
 	deleteComment,
 	saveOwnPuzzles,
 	getAnalyzedGames,
-	getOwnPuzzles
+	getOwnPuzzles,
+	markOwnPuzzleSolved,
 }

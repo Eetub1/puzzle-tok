@@ -114,6 +114,13 @@ body,
   scrollbar-width: none;
 }
 
+.own-puzzles-buttons {
+  position: absolute;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+}
+
 .no-reels-content {
   align-items: center;
   justify-content: center;
@@ -177,7 +184,9 @@ body,
 .comments-btn,
 .friends-btn,
 .pref-btn,
-.own-puzzles-btn {
+.own-puzzles-btn,
+.unfinished-puzzles-btn,
+.all-own-puzzles-btn {
   background: transparent;
   color: var(--text);
   border: 1px solid rgba(230, 226, 221, 0.4);
@@ -262,7 +271,11 @@ body,
 .scroll-controls button:hover,
 .scroll-controls button:active,
 .step-controls button:hover,
-.step-controls button:active {
+.step-controls button:active,
+.unfinished-puzzles-btn:hover,
+.unfinished-puzzles-btn:active,
+.all-own-puzzles-btn:hover,
+.all-own-puzzles-btn:active  {
   background: var(--accent);
   border-color: var(--accent);
   color: #1a1714;
