@@ -231,6 +231,8 @@ body,
 }
 
 /* Accent Highlight */
+.own-puzzles-btn:hover,
+.own-puzzles-btn:active,
 .hint-btn:hover,
 .hint-btn:active,
 .solution-btn:hover,

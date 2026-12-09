@@ -13,7 +13,7 @@ import { usePuzzleQueue } from "../hooks/usePuzzleQueue.js"
 import { getStreak, getOwnPuzzles } from "../services/userService.js"
 import { usePreference } from "../hooks/usePreference.js"
 import { getUserProfile } from "../services/userService.js"
-import EvalBar from './chessboard/EvalBar.jsx'
+// import EvalBar from './chessboard/EvalBar.jsx'
 import Matches from "./Matches.jsx"
 
 const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
@@ -135,7 +135,7 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 			const data = await getOwnPuzzles()
 
 			if (data.length === 0) {
-				showMessage("No puzzles yet. Generate them from your games on the Your Matches page.")
+				showMessage("No puzzles yet. Generate them from your games on Your Matches page.", true)
 				return
 			}
 
