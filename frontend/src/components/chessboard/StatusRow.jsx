@@ -61,18 +61,19 @@ function StatusRow({ puzzle, game, playerColor, puzzleStatus, moveFeedback, atte
 					<span className={`puzzle-status-streak${streak > 13 ? '-ultrahigh' : streak > 8 ? '-high' : streak > 5 ? '-medium': '-low'}`}>{streak}🔥</span>
 				)}
 			</div>
-
-			{(!isSolved || attemptFailed) && (
-				<span className={`puzzle-status-${status}`}>{statusText}</span>
+			
+			{(!isSolved && attemptFailed) && (
+				<button id="puzzle-retry-button" className='puzzle-retry-button' onClick={handleRetry}>↻ Retry</button>
+			)}
+			{isSolved && (
+				<button id={attemptFailed ? "puzzle-retry-button" : "puzzle-retry-button-solved"} className='puzzle-retry-button' onClick={handleRetry}>↻ Again</button>
 			)}
 			{resultText && (
 				<span className={`puzzle-status-${resultStatus}`}>{resultText}</span>
 			)}
-			{isSolved && (
-				<button id="puzzle-retry-button-solved" className='puzzle-retry-button' onClick={handleRetry}>↻ Again</button>
-			)}
-			{(!isSolved && attemptFailed) && (
-				<button id="puzzle-retry-button" className='puzzle-retry-button' onClick={handleRetry}>↻ Retry</button>
+			
+			{(!isSolved || attemptFailed) && (
+				<span className={`puzzle-status-${status}`}>{statusText}</span>
 			)}
 		</div>
 	)
