@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import { getBatch, getDaily, getPuzzleById } from "../services/puzzleService"
 import { getFailedPuzzles } from "../services/failedPuzzleService"
 
@@ -14,7 +14,7 @@ export function usePuzzleQueue({ menuOpen, difficulty, color, failed, theme, ope
 	const controller = new AbortController() //
 
 	// Set batch of puzzles in queue, or set first puzzle if !puzzle
-	function setBatch(puzzles) {
+	const setBatch = async (puzzles) => {
 		if (!puzzle) {
 			const [firstPuzzle, ...remainingPuzzles] = puzzles
 			setPuzzle(firstPuzzle)
@@ -26,7 +26,6 @@ export function usePuzzleQueue({ menuOpen, difficulty, color, failed, theme, ope
 		setPuzzleQueue([...puzzleQueue, ...puzzles])
 	}
 
-
 	const setFirst = async puzzleId => {
 		const puzzle = await getPuzzleById(puzzleId, controller.signal)
 		console.log('CURRENT:', puzzle)
@@ -36,37 +35,15 @@ export function usePuzzleQueue({ menuOpen, difficulty, color, failed, theme, ope
 	}
 
 	// Clear and filter new patch when preferences are saved
-	const RefilterQueue = async () => {
+	const refilterQueue = async () => {
 
 		console.log('Cleared queue!')
 		setPuzzleQueue([])
-
-		/*
-		const newBatch = async () => {
-			try {
-				const batch = await Promise.all([
-					getBatch(controller.signal, difficulty, color, failed, theme, opening, user_id),
-				])
-
-				console.log('get batch FILTERED: ', batch)
-
-			} catch (error) {
-				if (error.name !== 'AbortError') { // Ignore abort errors
-					console.error(error)
-				}
-			}
-		}
-
-		setPuzzleQueue(newBatch())
-		console.log('new set batch', puzzleQueue)
-
-		return () => {
-			controller.abort() // Abort fetch if new batch is requested
-		}*/
 	}
 
 	// Fetch puzzles when menuOpen is "Puzzles" and queue is empty, or fetch daily puzzle when menuOpen is "DailyPuzzle"
-	useEffect(() => {
+	//useEffect(
+	const onReactStateChange = async () => {
 
 		if (menuOpen === "DailyPuzzle") {
 			if (dailyPuzzle) {
@@ -105,29 +82,36 @@ export function usePuzzleQueue({ menuOpen, difficulty, color, failed, theme, ope
 
 			const puzzleBatch = async () => {
 				try { //TODO: separate failed / batch
-					const [batch, failedPuzzleIds] = await Promise.all([
-						getBatch(controller.signal, difficulty, color, failed, theme, opening, user_id),
-						getFailedPuzzles(controller.signal),
-					])
 
-					console.log('get batch: ', batch)
+					if (failed === 'normal' || failed === 'only') {
+						const batch = await getBatch(controller.signal, difficulty, color, failed, theme, opening, user_id)
 
-					/*
-					if (!controller.signal.aborted) {
-						setBatch(batch)
-						console.log(failedPuzzleIds)
-					}*/
+						if (!controller.signal.aborted) {
+							setBatch(batch)
+						}
 
-					const failedPuzzles = await Promise.all(
-						failedPuzzleIds.map(puzzleId => getPuzzleById(puzzleId, controller.signal))
-					)
-					// Only set batch if fetch was not aborted
-					if (!controller.signal.aborted) {
-						setBatch(shuffle([...batch, ...failedPuzzles].map(puzzle => ({
-							...puzzle,
-							previouslyFailed: failedPuzzleIds.includes(puzzle.id),
-						}))))
+						console.log('get batch: ', batch)
+
+					} else if (failed === 'failed') {
+						const [batch, failedPuzzleIds] = await Promise.all([
+							getBatch(controller.signal, difficulty, color, failed, theme, opening, user_id),
+							getFailedPuzzles(controller.signal),
+						])
+
+						const failedPuzzles = await Promise.all(
+							failedPuzzleIds.map(puzzleId => getPuzzleById(puzzleId, controller.signal))
+						)
+						// Only set batch if fetch was not aborted
+						if (!controller.signal.aborted) {
+							setBatch(shuffle([...batch, ...failedPuzzles].map(puzzle => ({
+								...puzzle,
+								previouslyFailed: failedPuzzleIds.includes(puzzle.id),
+							}))))
+
+							console.log('get batch mix: ', batch)
+						}
 					}
+
 				} catch (error) {
 					if (error.name !== 'AbortError') { // Ignore abort errors
 						console.error(error)
@@ -141,7 +125,11 @@ export function usePuzzleQueue({ menuOpen, difficulty, color, failed, theme, ope
 				controller.abort() // Abort fetch if new batch is requested
 			}
 		}
-	}, [puzzleQueue.length, menuOpen, dailyPuzzle, color, difficulty, failed])
+	}
+
+	//await onReactStateChange() //fixme: await
+
+	onReactStateChange()
 
 	// Handle moving to next puzzle in queue
 	function handleNextPuzzle(savedState) {
@@ -211,6 +199,6 @@ export function usePuzzleQueue({ menuOpen, difficulty, color, failed, theme, ope
 		saveDailyPuzzleState,
 		savePuzzleState,
 		setFirst,
-		RefilterQueue
+		refilterQueue
 	}
 }

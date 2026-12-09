@@ -13,8 +13,6 @@ const usePreference = (user_id) => {
 
 		const fetch_prefs = async () => {
 			try {
-				console.log('color',color)
-
 				const init_prefs = await getInitialPreferences(user_id)
 				setColor(init_prefs.color)
 				setDifficulty(init_prefs.difficulty)

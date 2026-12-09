@@ -12,7 +12,7 @@ const getFilteredBatch = async (req) => {
     if (req.query.color === 'both') {
         query = new URLSearchParams({
             "difficulty": req.query.difficulty,
-            "nb": 5
+            "nb": 3
         })
     } else {
         query = new URLSearchParams({
@@ -172,9 +172,9 @@ puzzlesRouter.get('/batch', async (req,res) => {
 
     let response
 
-    if (req.query.failed === 'failed') {
+    if (req.query.failed === 'only') {
         response = await getFailedBatch(req.query.user_id) // TODO: get id from server, not from frontend
-        //console.log('FAILED PUZZLES HERE', response)
+        console.log('FAILED PUZZLES HERE', response)
     } else if (req.query.theme || req.query.opening) {
         response = await getThemedBatch(req)
     } else {
@@ -188,6 +188,7 @@ puzzlesRouter.get('/batch', async (req,res) => {
         data[puzzle] = addFen(data[puzzle])
     }
 
+    //console.log(data)
     res.send(data)
 })
 
