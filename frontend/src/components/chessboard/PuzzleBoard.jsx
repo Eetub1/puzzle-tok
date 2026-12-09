@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useImperativeHandle, forwardRef } from 'react'
+import { useState, useEffect, useRef, useImperativeHandle, forwardRef, useId } from 'react'
 import { Chessboard } from 'react-chessboard'
 import { Chess } from 'chess.js'
 import './css/PuzzleBoard.css'
@@ -19,6 +19,7 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 	isOwnPuzzle = false,
 	ownPuzzleInfoText}, ref) {
 
+	const boardId = useId()
 	const savedState = puzzle.savedState
 	const retryUsed = useRef(savedState?.retryUsed ?? false)
 	const solutionUsed = useRef(savedState?.solutionUsed ?? false)
@@ -481,6 +482,7 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 			<div className= "board-wrapper">
 				<Chessboard
 					options={{
+						id: boardId,
 						position: game.fen(), // FEN representing current game state
 						alphaNotationStyle: { fontSize: 'clamp(0.65rem, 3vw, 1.2rem)' }, // Font size for square notation
 						boardOrientation: playerColor === 'w' ? 'white' : 'black', // Board orientation based on player's color
@@ -491,7 +493,7 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 						onPieceDrop,  // Handle piece drop events
 						onSquareClick, // Handle square click events
 						canDragPiece,  // Determine if piece can be dragged
-						dragActivationDistance : { distance: 8}, // No drag activation distance
+						dragActivationDistance : 8, 
 						dropSquareStyle: {boxShadow: 'none'}, // Remove default style
 						numericNotationStyle: { fontSize: 'clamp(0.65rem, 3vw, 1.2rem)' }, // Font size for numeric notation
 						squareStyles: getSquareStyles(game, selectedSquare, lastMove, hintSquare, hoveredSquare), // Apply styles to squares

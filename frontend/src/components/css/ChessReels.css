@@ -83,9 +83,25 @@ body,
   .content-row > .filter-buttons {
     position: absolute;
     top: 0;
-    left: 0;
+    left: 10px;
     z-index: 1;
+    display: flex;
+    gap: 8px;
+
   }
+}
+
+.filter-buttons > div {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: min(20rem, calc(100vw - 24px));
+  max-height: 70dvh;
+  overflow-y: auto;
+  background: var(--bg);
+  border: 1px solid rgba(230, 226, 221, 0.3);
+  padding: 16px;
+  z-index: 100;
 }
 
 .other-content {
@@ -278,36 +294,26 @@ body,
   }
 
   .filter-buttons {
-    position: static;
+    position: relative;
+    z-index: 1;
     margin-left: 0;
     width: auto;
     padding: 0;
     flex-shrink: 0;
     display: flex;
     align-items: center;
+    gap: 8px;
   }
 
-  .pref-btn {
-    width: 34px;
-    height: 34px;
-    padding: 0;
-    margin: 0;
-    border-radius: 8px;
-    font-size: 15px;
+  .filter-buttons > button {
+    min-height: 44px;
+    padding: 6px 12px;
+    font-size: 11px;
   }
 
-  .filter-buttons > :not(.pref-btn) { /* for mobile */
-    position: fixed;
-    top: 52px;
-    left: 12px;
-    right: 12px;
-    max-height: 70dvh;
-    overflow-y: auto;
-    background: var(--bg);
-    border: 1px solid rgba(230, 226, 221, 0.3);
-    border-radius: 12px;
-    padding: 16px;
-    z-index: 100;
+  .filter-buttons > div {
+    left: 50%;
+    transform: translateX(-50%);
   }
 
   /* Hide desktop up/down arrows on touchscreens since users swipe */
@@ -341,6 +347,10 @@ body,
     height: 38px;
     font-size: 14px;
   }
+}
+
+.filter-buttons > button {
+  border-radius: 8px;
 }
 
 .puzzles-left-buttons-container {
