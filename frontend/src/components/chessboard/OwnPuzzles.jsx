@@ -18,9 +18,9 @@ const shuffle = array => {
 }
 
 
-const OwnPuzzles = ({ boardRef, showMessage, ownPuzzles }) => {
+const OwnPuzzles = ({ boardRef, ownPuzzles, viewState }) => {
 	const [index, setIndex] = useState(0)
-	const [puzzles] = useState(shuffle(ownPuzzles)) // shuffle the puzzles randomly
+	const [puzzles] = useState(viewState === "all" ? shuffle(ownPuzzles) : ownPuzzles) // show all puzzles in random order
 
 	if (puzzles.length === 0) {
 		return <p>No puzzles yet. Generate them from your games on the Your Matches page.</p>
@@ -28,7 +28,13 @@ const OwnPuzzles = ({ boardRef, showMessage, ownPuzzles }) => {
 
 	const puzzle = puzzles[index]
 	console.log(puzzle)
-	const ownPuzzleInfoText = `Puzzle ${index + 1} / ${puzzles.length} | You played ${puzzle.playedMove} in this position | ${puzzle.source}`
+
+	let ownPuzzleInfoText
+	if (viewState === "unfinished") {
+		ownPuzzleInfoText = `Unfinished puzzles ${index + 1} / ${puzzles.length} | You played ${puzzle.playedMove} in this position | ${puzzle.source}`
+	} else {
+		ownPuzzleInfoText = `All puzzles ${index + 1} / ${puzzles.length} | You played ${puzzle.playedMove} in this position | ${puzzle.source}`
+	}
 
 	return (
 		<div id="own-puzzleboard">

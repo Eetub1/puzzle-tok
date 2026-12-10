@@ -277,15 +277,28 @@ userRouter.post("/resend-verification", async (req, res) => {
 
 userRouter.get("/own-puzzles", async (req, res) => {
     const userId = req.user.id
+    const onlyUnsolved = req.query.onlyUnsolved === "true"
 
     try {
-        const result = await pool.query(`
-            SELECT *
-            FROM own_puzzles
-            WHERE user_id = $1
-            ORDER BY created_at DESC`,
-            [userId]
-        )
+        let result
+
+        if (!onlyUnsolved) { // fetch all own puzzles
+            result = await pool.query(`
+                SELECT *
+                FROM own_puzzles
+                WHERE user_id = $1`,
+                [userId]
+            )
+        } else {
+            result = await pool.query(`
+                SELECT *
+                FROM own_puzzles
+                WHERE user_id = $1
+                AND solved = false
+                ORDER BY created_at DESC`,
+                [userId]
+            )
+        }
 
         return res.json(result.rows.map(row => ({
             id: row.id,
@@ -326,10 +339,10 @@ userRouter.post("/own-puzzles", async (req, res) => {
         }
 
         for (const game of analyzedGames) {
-            await pool.query(
-                `INSERT INTO analyzed_games (user_id, source, game_id)
-                 VALUES ($1, $2, $3)
-                 ON CONFLICT DO NOTHING`,
+            await pool.query(`
+                INSERT INTO analyzed_games (user_id, source, game_id)
+                VALUES ($1, $2, $3)
+                ON CONFLICT DO NOTHING`,
                 [req.user.id, game.source, game.gameId],
             )
         }
@@ -340,6 +353,31 @@ userRouter.post("/own-puzzles", async (req, res) => {
         return res.status(500).json({ error: "Internal server error" })
     }
 })
+
+
+userRouter.post("/own-puzzles/:id/solved", async (req, res) => {
+    const userId = req.user.id
+    const puzzleId = req.params.id
+
+    try {
+        const result = await pool.query(
+            `UPDATE own_puzzles
+             SET solved = true
+             WHERE id = $1 AND user_id = $2`,
+            [puzzleId, userId],
+        )
+
+        if (result.rowCount === 0) {
+            return res.status(404).json({ error: "Puzzle not found" })
+        }
+
+        return res.json({ message: "Puzzle marked as solved" })
+    } catch (error) {
+        console.error("Error marking own puzzle as solved:", error)
+        return res.status(500).json({ error: "Internal server error" })
+    }
+})
+
 
 userRouter.get("/analyzed-games", async (req, res) => {
     try {

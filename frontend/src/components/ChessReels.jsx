@@ -27,6 +27,8 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 	const [showMoveControls, setShowMoveControls] = useState(true)
 	const [playerRating, setPlayerRating] = useState(null)
 	const [showFriendBar, setshowFriendBar] = useState(false)
+	const [ownPuzzlesView, setOwnPuzzlesView] = useState(null)
+	const [ownPuzzles, setOwnPuzzles] = useState(null)
 
 	const handleFriendPress = () => {
 		setshowFriendBar(!showFriendBar)
@@ -130,15 +132,16 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 		}
 	}
 
-	const [ownPuzzles, setOwnPuzzles] = useState(null)
 	const handleOwnPuzzlesClick = async () => {
 		try {
-			const data = await getOwnPuzzles()
+			const data = await getOwnPuzzles(false) // Fetch all own puzzles
 
 			if (data.length === 0) {
 				showMessage("No puzzles yet. Generate them from your games on Your Matches page.", true)
 				return
 			}
+
+			setOwnPuzzlesView("all")
 
 			handleMenuClick("OwnPuzzles")
 			setOwnPuzzles(data)
@@ -184,6 +187,42 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 		}
 	}
 
+	const handleUnfinishedPuzzlesClick = async () => {
+		if (ownPuzzlesView === "unfinished") {
+			return
+		}
+
+		try {
+			const data = await getOwnPuzzles(true) // get unsolved puzzles only
+
+			if (data.length === 0) {
+				showMessage("No unfinished puzzles. Generate more puzzles from your games on the Your Matches page.", true)
+				return
+			}
+
+			setOwnPuzzlesView("unfinished")
+			setOwnPuzzles(data)
+		} catch (error) {
+			showMessage(error.message, true)
+		}
+	}
+
+
+	const handleShowAllOwnPuzzlesClick = async () => {
+		if (ownPuzzlesView === "all") {
+			return
+		}
+
+		try {
+			const data = await getOwnPuzzles(false) // get all own puzzles
+			setOwnPuzzlesView("all")
+			setOwnPuzzles(data)
+		} catch (error) {
+			showMessage(error.message, true)
+		}
+	}
+
+
 	return (
 		<div className="chess-reels">
 			<div className="top-bar">
@@ -197,6 +236,11 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 			</div>
 
 			<div className="content-row">
+
+				{menuOpen === "OwnPuzzles" && <div className="own-puzzles-buttons">
+					<button onClick={handleUnfinishedPuzzlesClick} className="unfinished-puzzles-btn">Unfinished Puzzles</button>
+					<button onClick={handleShowAllOwnPuzzlesClick} className="all-own-puzzles-btn">All Own Puzzles</button>
+				</div>}
 
 				{menuOpen === "Puzzles" && <div className="filter-buttons">
 					<button onClick={() => setPressedPref(!pressedPref)} className="pref-btn"> 三  Filters </button>
@@ -240,7 +284,7 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 						)}
 						{menuOpen === "YourMatches" && <Matches showMessage={showMessage}/>}
 						{menuOpen === "Profile" && <Profile showMessage={showMessage} handleLogout={handleLogout} handleMenuClick={handleMenuClick} puzzleQueue={puzzleQueue}/>}
-						{menuOpen === "OwnPuzzles" && <OwnPuzzles boardRef={boardRef} showMessage={showMessage} ownPuzzles={ownPuzzles}></OwnPuzzles>}
+						{menuOpen === "OwnPuzzles" && <OwnPuzzles key={ownPuzzlesView} boardRef={boardRef} ownPuzzles={ownPuzzles} viewState={ownPuzzlesView}></OwnPuzzles>}
 					</div>
 				)}
 

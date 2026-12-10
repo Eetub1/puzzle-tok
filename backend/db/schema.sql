@@ -26,6 +26,7 @@ CREATE TABLE own_puzzles (
     played_move varchar(8) NOT NULL,
     move_count  integer NOT NULL,
     created_at  timestamptz NOT NULL DEFAULT now(),
+    solved      boolean NOT NULL DEFAULT false,
 
     UNIQUE (user_id, game_id, move_count)
 );

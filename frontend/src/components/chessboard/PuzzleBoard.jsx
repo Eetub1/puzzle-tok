@@ -6,6 +6,7 @@ import { PromotionChooser } from './PromotionChooser.jsx'
 import { getSquareStyles } from './SquareStyles.jsx'
 import { setFailedPuzzle, removeFailedPuzzle} from "../../services/failedPuzzleService.js"
 import { setPuzzleAttempt } from "../../services/puzzleAttemptService.js"
+import { markOwnPuzzleSolved } from "../../services/userService.js"
 import StatusRow from './StatusRow.jsx'
 
 // PuzzleBoard component that renders chessboard for given puzzle
@@ -66,6 +67,11 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 
 	useEffect(() => {
 		if (isOwnPuzzle) {
+			if (puzzleStatus === 'solved' && !preview && !solutionUsed.current && !attemptFailed && !attemptRecorded.current) {
+				console.log("PUZZLE MARKED AS SOLVED!!!")
+				attemptRecorded.current = true
+				markOwnPuzzleSolved(puzzle.id).catch(error => console.error(error))
+			}
 			return
 		}
 
