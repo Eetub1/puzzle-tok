@@ -20,7 +20,7 @@ const getInitialPreferences = async (user_id) => {
 			"Content-Type": "application/json",},
 	})
 	const json = await response.json()
-	console.log('jason', json)
+	//console.log('jason', json)
 
 	const data = JSON.parse(json)
 

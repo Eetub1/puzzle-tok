@@ -3,7 +3,7 @@ const getDaily = async (signal) => {
 		signal // Pass AbortController signal to fetch
 	})
 	const data = await response.json()
-	console.log('daily puzzle data:', data)
+	//console.log('daily puzzle data:', data)
 	return { // Return puzzle data for structure:
 		fen : data.puzzle.fen,
 		id: data.puzzle.id,
