@@ -58,7 +58,7 @@ export function usePuzzleQueue({ menuOpen, difficulty, color, failed, theme, ope
 					// Only set batch if fetch was not aborted
 					if (!controller.signal.aborted) {
 						setDailyPuzzle({ ...result, previouslyFailed: failedPuzzleIds.includes(result.id) })
-						console.log('daily puzzle:', result)
+						//console.log('daily puzzle:', result)
 					}
 				} catch (error) {
 					if (error.name !== 'AbortError') { // Ignore abort errors

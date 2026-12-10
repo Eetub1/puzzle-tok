@@ -101,3 +101,34 @@
   margin-bottom: 12px;
   border-top: 2px solid white;
 }
+
+#credits-card {
+	border: 1px solid white;
+	margin-top: 25px;
+	background-color: #1f1c18;
+	color: #e6e2dd;
+}
+
+.credits-summary {
+	cursor: pointer;
+	font-weight: 600;
+	font-size: 0.9rem;
+}
+
+.credits-body {
+	margin-top: 0.65rem;
+	font-size: 0.85rem;
+	line-height: 1.45;
+}
+
+.credits-body p {
+	margin-bottom: 0.5rem;
+}
+
+.credits-body p:last-child {
+	margin-bottom: 0;
+}
+
+.credits-body a {
+	color: #d4a373;
+}

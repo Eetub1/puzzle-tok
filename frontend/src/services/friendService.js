@@ -52,6 +52,22 @@ const cancelInvite = async addressee => {
 	return data
 }
 
+const removeFriend = async friendId => {
+	const response = await fetch(`/api/friends/${friendId}`, {
+		method: "DELETE",
+		headers: {
+			"Authorization": `Bearer ${getToken()}` }
+	})
+	const data = await response.json()
+
+	isTokenValid(response.status)
+
+	if (!response.ok) {
+		throw new Error(`Couldn't remove friend: ${data.error}`)
+	}
+	return data
+}
+
 
 const getReceivedInvites = async () => {
 	const response = await fetch(`/api/friends/invitation`, {
@@ -182,6 +198,7 @@ export {
 	getFriends,
 	acceptFriendInvite,
 	declineFriendInvite,
+	removeFriend,
 	sendFriendPuzzle,
 	getFriendPuzzlesReceived,
 	getFriendPuzzlesSent
