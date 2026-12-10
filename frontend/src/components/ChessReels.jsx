@@ -22,6 +22,7 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 	const puzzleQueue = usePuzzleQueue({menuOpen, difficulty, color, failed, theme, opening, user_id})
 	const {currentPuzzle, previousPuzzle, nextPuzzle, saveDailyPuzzleState, savePuzzleState} = puzzleQueue
 	const [showBottomBar, setShowBottomBar] = useState(true)
+	const [{ solved: puzzleSolved, failed: puzzleFailed }, setPuzzleResult] = useState({ solved: false, failed: false })
 	const [showScrollControls, setShowScrollControls] = useState(false)
 	const [showMoveControls, setShowMoveControls] = useState(true)
 	const [playerRating, setPlayerRating] = useState(null)
@@ -146,6 +147,42 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 		}
 	}
 
+	const swipeStart = useRef(null)
+
+	function handleTouchStart(event) {
+		swipeStart.current = null
+
+		const square = event.target.closest('[data-square]')
+
+		if (
+			event.touches.length !== 1 ||
+			(event.target.closest('.chessboard-container') &&
+				(!square || square.querySelector('[data-piece]')))
+		) {
+			return
+		}
+
+		const { clientX, clientY } = event.touches[0]
+		swipeStart.current = { clientX, clientY }
+	}
+
+	function handleTouchEnd(event) {
+		const start = swipeStart.current
+		swipeStart.current = null
+		if (!start) return
+
+		const touch = event.changedTouches[0]
+		const dx = touch.clientX - start.clientX
+		const dy = touch.clientY - start.clientY
+
+		if (Math.abs(dy) < 50 || Math.abs(dy) <= Math.abs(dx)) return
+
+		if (dy < 0) {
+			goNext()
+		} else {
+			goPrev()
+		}
+	}
 
 	return (
 		<div className="chess-reels">
@@ -170,7 +207,7 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 				</div>}
 
 				{isPuzzlesMenu ? (
-					<div className="reels-container" onWheel={handleWheel}>
+					<div className="reels-container" onWheel={handleWheel} onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd} >
 						<div
 							className={`reels-slides${transition ? " reels-slides-animated" : ""}`}
 							style={{ transform: `translateY(-${slideIndex * 100}%)` }}
@@ -181,7 +218,7 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 									: (<p>Loading puzzle...</p>)}
 							</div>
 							<div className="reels-slide">
-								{currentPuzzle ? (<PuzzleBoard key={currentPuzzle.fen} ref={boardRef} puzzle={currentPuzzle} preview={false} onEnded={handleEnded} streak={streak} playerRating={playerRating} onCleared={puzzle => setClearedFen(puzzle.fen)}/>)
+								{currentPuzzle ? (<PuzzleBoard key={currentPuzzle.fen} ref={boardRef} puzzle={currentPuzzle} preview={false} onEnded={handleEnded} streak={streak} playerRating={playerRating} onCleared={puzzle => setClearedFen(puzzle.fen)} onPuzzleResultChange={setPuzzleResult}/>)
 									: (<p>Loading puzzle...</p>)}
 							</div>
 							<div className="reels-slide">
@@ -192,7 +229,7 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 					</div>
 				) : (
 					<div className={`other-content${menuOpen === "DailyPuzzle" || menuOpen === "Openings" ? " no-reels-content" : ""}`}>
-						{menuOpen === "DailyPuzzle" && (currentPuzzle ? <PuzzleBoard key={currentPuzzle.fen} ref={boardRef} puzzle={currentPuzzle} onEnded={handleEnded} streak={streak} playerRating={playerRating} /> : <p>Loading puzzle...</p>)}
+						{menuOpen === "DailyPuzzle" && (currentPuzzle ? <PuzzleBoard key={currentPuzzle.fen} ref={boardRef} puzzle={currentPuzzle} onEnded={handleEnded} streak={streak} playerRating={playerRating} onPuzzleResultChange={setPuzzleResult} /> : <p>Loading puzzle...</p>)}
 						{menuOpen === "Openings" && (
 							<ChessBoard
 								ref={boardRef}
@@ -228,12 +265,21 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 			<div className="bottom-bar">
 				{showBottomBar &&
 				<div className="action-buttons">
-					<button onClick={() => boardRef.current?.giveHint()} className="hint-btn">Hint</button>
-					<button onClick={() => boardRef.current?.giveSolution()} className="solution-btn">Solution</button>
-					{isPuzzlesMenu && puzzleCleared && (
+					{(isPuzzlesMenu || menuOpen === "DailyPuzzle") && currentPuzzle && (puzzleSolved || puzzleFailed) && (
+						<button className="puzzle-replay-btn" data-failed={puzzleFailed} onClick={() => boardRef.current?.handleRetry()}>
+							{puzzleSolved ? '↻ Again' : '↻ Retry'}
+						</button>
+					)}
+					{(!puzzleSolved || menuOpen === "OwnPuzzles") && (
 						<>
-							<button onClick={() => setCommentsFen(commentsOpen ? null : currentPuzzle.fen)} className="comments-btn">💬 Comments</button>
-							<button onClick={handleFriendPress} className="friends-btn">✉️ Send to Friend</button>
+							<button onClick={() => boardRef.current?.giveHint()} className="hint-btn">💡 Hint</button>
+							<button onClick={() => boardRef.current?.giveSolution()} className="solution-btn">Solution</button>
+						</>
+					)}
+					{isPuzzlesMenu && puzzleCleared && puzzleSolved && (
+						<>
+							<button onClick={() => setCommentsFen(commentsOpen ? null : currentPuzzle.fen)} className="comments-btn">Comments 💬</button>
+							<button onClick={handleFriendPress} className="friends-btn">Share ✉️</button>
 						</>
 					)}
 				</div>}

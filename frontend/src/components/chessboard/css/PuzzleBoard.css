@@ -1,6 +1,6 @@
 .chessboard-container {
     position: relative;
-    width: min(92dvw, calc(100vh - 220px));
+    width: min(92dvw, calc(100vh - 260px));
     margin: 0 auto;
     display: flex;
     flex-direction: column;

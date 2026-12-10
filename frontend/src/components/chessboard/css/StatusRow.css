@@ -1,27 +1,30 @@
 .puzzle-status-row {
     display: flex;
+    flex-wrap: wrap;
     justify-content: flex-end;
     gap: 0.5rem;
     margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
 }
 
 .puzzle-status-row span {
     padding: 0.25rem 0.5rem;
     border-radius: 1rem;
-    font-size: 0.9rem;
+    font-size: clamp(0.75rem, 0.65rem + 0.75vw, 1.3rem);
     font-weight: 600;
-    line-height: 1.7rem;
+    line-height: 1.7;
     color: var(--status-row-text-color); 
 }
 
 .puzzle-status-row-left {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
     margin-right: auto;
 }
 
 .puzzle-status-retry {
-    background-color: var(--status-row-neutral-color);
+    background-color: var(--status-row-failed-color);
 }
 
 .puzzle-status-player-rating {
@@ -67,7 +70,6 @@
 
 .puzzle-status-failed {
     background-color: var(--status-row-failed-color);
-    margin-left: 0.5rem;
 }
 
 .puzzle-status-solved {
@@ -80,8 +82,7 @@
     border: none;
     border-radius: 1rem;
     padding: 0.25rem 0.5rem;
-    margin-left: 0.5rem;
-    font-size: 0.9rem;
+    font-size: clamp(0.75rem, 0.65rem + 0.75vw, 1.3rem);
     font-weight: 600;
     cursor: pointer;
 }

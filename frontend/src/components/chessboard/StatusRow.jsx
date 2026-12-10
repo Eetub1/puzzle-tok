@@ -17,28 +17,19 @@ function StatusRow({ puzzle,
 
 	const isSolved = puzzleStatus === 'solved'
 
-	let status = 'neutral'
-	let statusText = game.turn() === playerColor ? 'Your turn' : 'Opponent turn'
-
+	let resultStatus = 'neutral'
+	let resultText = game.turn() === playerColor ? 'Your turn' : 'Opponent turn'
 	if (puzzleStatus === 'viewing') {
-		statusText = 'Reviewing moves'
-	}
-	if (moveFeedback === 'right') {
-		status = 'solved'
-		statusText = 'Correct move'
-	} else if (moveFeedback === 'wrong') {
-		status = 'failed'
-		statusText = 'Wrong move'
-	}
-	if (isSolved && attemptFailed) {
-		status = 'failed'
-		statusText = 'Puzzle ended'
+		resultText = 'Reviewing moves'
 	}
 
-	let resultStatus = null
-	let resultText = null
-
-	if (attemptFailed) {
+	if (!isSolved && moveFeedback === 'right') {
+		resultStatus = 'solved'
+		resultText = 'Correct'
+	} else if (!isSolved && moveFeedback === 'wrong') {
+		resultStatus = 'failed'
+		resultText = 'Wrong'
+	} else if (attemptFailed) {
 		resultStatus = 'failed'
 		resultText = 'Failed'
 	} else if (isSolved) {
@@ -46,7 +37,7 @@ function StatusRow({ puzzle,
 		resultText = '✓ Solved'
 	} else if (puzzle.previouslyFailed) {
 		resultStatus = 'previously-failed'
-		resultText = 'Previously failed'
+		resultText = 'Failed before'
 	}
 
 	let ratingChangeText = ''
@@ -62,14 +53,14 @@ function StatusRow({ puzzle,
 	return (
 		<div className="puzzle-status-row">
 			<div className= "puzzle-status-row-left">
-				{!isOwnPuzzle && <span className='puzzle-status-rating'>Puzzle rating: {puzzle.rating}</span>}
+				{!isOwnPuzzle && <span className='puzzle-status-rating'>🧩: {puzzle.rating}</span>}
 
 				{isOwnPuzzle && <span>{ownPuzzleInfoText}</span>}
 
 				{!isOwnPuzzle && (
 					!retryUsed ? (
 						<span className={`puzzle-status-player-rating${ratingChange < 0 ? '-decrease' : ratingChange > 0 ? '-increase' : ''}`}>
-							Your rating: {playerRating} {ratingChangeText}
+							👤: {playerRating} {ratingChangeText}
 						</span>
 					) : <span className='puzzle-status-retry'>Retry · Unrated</span>
 				)}
@@ -78,19 +69,14 @@ function StatusRow({ puzzle,
 					<span className={`puzzle-status-streak${streak > 13 ? '-ultrahigh' : streak > 8 ? '-high' : streak > 5 ? '-medium': '-low'}`}>{streak}🔥</span>
 				)}
 			</div>
-
-			{(!isSolved || attemptFailed) && (
-				<span className={`puzzle-status-${status}`}>{statusText}</span>
+			
+			{handleRetry && !isSolved && attemptFailed && (
+				<button id="puzzle-retry-button" className='puzzle-retry-button' onClick={handleRetry} aria-label="Retry">↻ Retry</button>
 			)}
-			{resultText && (
-				<span className={`puzzle-status-${resultStatus}`}>{resultText}</span>
+			{handleRetry && isSolved && (
+				<button id={attemptFailed ? "puzzle-retry-button" : "puzzle-retry-button-solved"} className='puzzle-retry-button' onClick={handleRetry} aria-label="Again">↻ Again</button>
 			)}
-			{isSolved && (
-				<button id="puzzle-retry-button-solved" className='puzzle-retry-button' onClick={handleRetry}>↻ Again</button>
-			)}
-			{(!isSolved && attemptFailed) && (
-				<button id="puzzle-retry-button" className='puzzle-retry-button' onClick={handleRetry}>↻ Retry</button>
-			)}
+			<span className={`puzzle-status-${resultStatus}`}>{resultText}</span>
 		</div>
 	)
 }
