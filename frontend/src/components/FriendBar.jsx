@@ -9,8 +9,7 @@ const FriendBar = ({ user_id, puzzle_id, showMessage, username }) => {
 	const handleSendPuzzle = async (friend_id, friend_username) => {
 
 		try {
-			const data = await sendFriendPuzzle({puzzle_id, user_id, friend_id, friend_username, username})
-			//console.log('friendbar jsx data!:', data)
+			await sendFriendPuzzle({puzzle_id, user_id, friend_id, friend_username, username})
 			showMessage('Puzzle sent successfully!')
 		} catch (error) {
 			showMessage(error.message)

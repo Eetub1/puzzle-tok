@@ -1,6 +1,6 @@
 import './css/EvalBar.css'
 
-export default function EvalBar({ evalScore = 0, mateIn = null, orientation = "white" }) {
+const EvalBar = ({ evalScore = 0, mateIn = null, orientation = "white" }) => {
 	// Calculate white advantage percentage (0% to 100%)
 	const getWhiteAdvantagePercent = (score, mate) => {
 		if (mate !== null && mate !== undefined) {
@@ -28,3 +28,5 @@ export default function EvalBar({ evalScore = 0, mateIn = null, orientation = "w
 		</div>
 	)
 }
+
+export default EvalBar

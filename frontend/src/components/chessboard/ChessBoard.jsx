@@ -24,7 +24,7 @@ const ChessBoard = forwardRef(function ChessBoard({ showEvalBar = false, boardOr
 	const [moveIndex, setmoveIndex] = useState(0)
 
 	// Moves back in move history
-	function moveBack() {
+	const moveBack = () => {
 		if (moveIndex === 0) return
 		const newIndex = moveIndex - 1
 		setmoveIndex(newIndex)
@@ -33,7 +33,7 @@ const ChessBoard = forwardRef(function ChessBoard({ showEvalBar = false, boardOr
 	}
 
 	// Moves forward in move history
-	function moveForward() {
+	const moveForward = () => {
 		if (moveIndex >= positions.length - 1) return
 		const newIndex = moveIndex + 1
 		setmoveIndex(newIndex)
@@ -48,13 +48,13 @@ const ChessBoard = forwardRef(function ChessBoard({ showEvalBar = false, boardOr
 	}))
 
 	// Completes pawn promotion and make move
-	function completePromotion(promotionPiece) {
+	const completePromotion = promotionPiece => {
 		if (!pendingPromotion) return
 		makeMove(pendingPromotion.from, pendingPromotion.to, promotionPiece)
 	}
 
 	// Determines if the move is pawn promotion
-	function isPromotionMove(sourceSquare, targetSquare) {
+	const isPromotionMove = (sourceSquare, targetSquare) => {
 		const piece = game.get(sourceSquare)
 		if (!piece || piece.type !== 'p') {
 			return false // Not pawn or piece doesn't exist
@@ -65,13 +65,13 @@ const ChessBoard = forwardRef(function ChessBoard({ showEvalBar = false, boardOr
 	}
 
 	// Is move legal
-	function isLegalMove(sourceSquare, targetSquare) {
+	const isLegalMove = (sourceSquare, targetSquare) => {
 		const legalMoves = game.moves({ square: sourceSquare, verbose: true })
 		return legalMoves.some(({ to }) => to === targetSquare)
 	}
 
 	// Handles piece drop events
-	function onPieceDrop({ sourceSquare, targetSquare }) {
+	const onPieceDrop = ({ sourceSquare, targetSquare }) => {
 		// If the piece was not dropped on square, the move is not accepted.
 		if (!sourceSquare || !targetSquare || pendingPromotion) {
 			return false
@@ -85,7 +85,7 @@ const ChessBoard = forwardRef(function ChessBoard({ showEvalBar = false, boardOr
 	}
 
 	// Handles square click events
-	function onSquareClick({ square }) {
+	const onSquareClick = ({ square }) => {
 		if(game.isGameOver() || pendingPromotion) {
 			return
 		}
@@ -129,7 +129,7 @@ const ChessBoard = forwardRef(function ChessBoard({ showEvalBar = false, boardOr
 	}
 
 	// Handles piece drag events
-	function onPieceDrag({ square }) {
+	const onPieceDrag = ({ square }) => {
 		const piece = game.get(square)
 		if (piece && piece.color === game.turn()) {
 			setSelectedSquare(square)
@@ -137,7 +137,7 @@ const ChessBoard = forwardRef(function ChessBoard({ showEvalBar = false, boardOr
 	}
 
 	// Attempts to make a move and returns whether it was successful.
-	function makeMove(sourceSquare, targetSquare, promotionPiece) {
+	const makeMove = (sourceSquare, targetSquare, promotionPiece) => {
 		const move = sourceSquare + targetSquare + (promotionPiece ?? "")
 		const gameCopy = new Chess(game.fen()) // Make copy of the current game
 
@@ -169,7 +169,7 @@ const ChessBoard = forwardRef(function ChessBoard({ showEvalBar = false, boardOr
 	}
 
 	// Determines if a piece can be dragged from the given square
-	function canDragPiece({ square }) {
+	const canDragPiece = ({ square }) => {
 		const piece = game.get(square)
 		if(game.isGameOver() || pendingPromotion) {
 			return false

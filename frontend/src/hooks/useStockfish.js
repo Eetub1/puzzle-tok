@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 
-export function useStockfish(fen, enabled = true) {
+export const useStockfish = (fen, enabled = true) => {
 	const [evalScore, setEvalScore] = useState(0)
 	const [mateIn, setMateIn] = useState(null)
 	const [bestMove, setBestMove] = useState(null)

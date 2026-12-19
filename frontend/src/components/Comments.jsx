@@ -40,7 +40,7 @@ const Comments = ({ puzzleId }) => {
 		}
 	}, [puzzleId])
 
-	async function handleSubmit(event) {
+	const handleSubmit = async event => {
 		event.preventDefault()
 		const body = text.trim()
 		if (!body) return
@@ -54,7 +54,7 @@ const Comments = ({ puzzleId }) => {
 		}
 	}
 
-	async function handleDelete(commentId) {
+	const handleDelete = async commentId => {
 		try {
 			await deleteComment(commentId)
 			setComments(prev => prev.filter(comment => comment.id !== commentId))

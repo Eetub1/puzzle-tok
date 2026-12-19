@@ -96,7 +96,7 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 	}, [onPuzzleResultChange, puzzleStatus, attemptFailed])
 
 	// Move back in puzzle
-	function moveBack() {
+	const moveBack = () => {
 		if (puzzleMoveIndex <= 0) {
 			return
 		}
@@ -114,7 +114,7 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 	}
 
 	// Move forward in puzzle
-	function moveForward() {
+	const moveForward = () => {
 		if (puzzleMoveIndex >= positions.length - 1) {
 			return
 		}
@@ -131,7 +131,7 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 	}
 
 	// Give hint for next move
-	function giveHint() {
+	const giveHint = () => {
 		if (puzzleStatus === 'solved') {
 			return
 		}
@@ -146,7 +146,7 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 	}
 
 	// Give solution for next move
-	function giveSolution() {
+	const giveSolution = () => {
 		if (puzzleStatus === 'solved' || puzzleStatus === 'viewing') {
 			return
 		}
@@ -201,7 +201,7 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 	}))
 
 	// Completes pawn promotion and make move
-	function completePromotion(promotionPiece) {
+	const completePromotion = (promotionPiece) => {
 		if (!pendingPromotion) return
 		if(!makeMove(pendingPromotion.from, pendingPromotion.to, promotionPiece)) {
 			setPendingPromotion(null)
@@ -209,7 +209,7 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 	}
 
 	// Determines if the move is pawn promotion
-	function isPromotionMove(sourceSquare, targetSquare) {
+	const isPromotionMove = (sourceSquare, targetSquare) => {
 		const piece = game.get(sourceSquare)
 		if (!piece || piece.type !== 'p') {
 			return false // Not pawn or piece doesn't exist
@@ -220,13 +220,13 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 	}
 
 	// Is move legal
-	function isLegalMove(sourceSquare, targetSquare) {
+	const isLegalMove = (sourceSquare, targetSquare) => {
 		const legalMoves = game.moves({ square: sourceSquare, verbose: true })
 		return legalMoves.some(({ to }) => to === targetSquare)
 	}
 
 	// Handles piece drop events
-	function onPieceDrop({ sourceSquare, targetSquare }) {
+	const onPieceDrop = ({ sourceSquare, targetSquare }) => {
 		setIsDragging(false)
 		setHoveredSquare(null)
 
@@ -242,7 +242,7 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 	}
 
 	// Handles square click events
-	function onSquareClick({ square }) {
+	const onSquareClick = ({ square }) => {
 		if (preview || game.isGameOver() || pendingPromotion || puzzleStatus !== 'playing') {
 			return
 		}
@@ -284,7 +284,7 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 	}
 
 	// Handles piece drag events
-	function onPieceDrag({ square }) {
+	const onPieceDrag = ({ square }) => {
 		const piece = game.get(square)
 		if (piece && piece.color === game.turn()) {
 			setIsDragging(true)
@@ -294,7 +294,7 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 	}
 
 	// Handles mouse over square events
-	function onMouseOverSquare({ square }) {
+	const onMouseOverSquare = ({ square }) => {
 		if (!isDragging || !selectedSquare) {
 			return
 		}
@@ -302,13 +302,13 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 	}
 
 	// Handles piece drag end events
-	function onPieceDragEnd() {
+	const onPieceDragEnd = () => {
 		setIsDragging(false)
 		setHoveredSquare(null)
 	}
 
 	// Attempts to make a move and returns whether it was successful.
-	function makeMove(sourceSquare, targetSquare, promotionPiece) {
+	const makeMove = (sourceSquare, targetSquare, promotionPiece) => {
 		const move = sourceSquare + targetSquare + (promotionPiece ?? '')
 		const gameCopy = new Chess(game.fen()) // Make copy of the current game
 
@@ -393,14 +393,13 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 			])
 
 			return true
-
 		} catch  {
 			return false
 		}
 	}
 
 	// Handles computer move based on puzzle solution
-	function computerMove(nextMove, errorText) {
+	const computerMove = (nextMove, errorText) => {
 		const gameCopy = new Chess(game.fen())
 		try {
 			gameCopy.move({
@@ -424,7 +423,7 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 	}
 
 	// Determines if a piece can be dragged from the given square
-	function canDragPiece({ square }) {
+	const canDragPiece = ({ square }) => {
 		const piece = game.get(square)
 		if (preview || game.isGameOver() || pendingPromotion || puzzleStatus !== 'playing') {
 			return false
@@ -434,7 +433,7 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 
 
 	// Get position for feedback mark
-	function getMarkPosition(square) {
+	const getMarkPosition = (square) => {
 		if(playerColor === 'b') {
 			return {
 				left: `${(7 - (square.charCodeAt(0) - 'a'.charCodeAt(0))) * 12.5}%`,
@@ -448,7 +447,7 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 		}
 	}
 
-	function handleRetry() {
+	const handleRetry = () => {
 		console.log('Retrying puzzle:', puzzle.id)
 		setPuzzleStatus('playing')
 		setAttemptFailed(false)
@@ -474,7 +473,7 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 
 
 	return (
-	//Render the chessboard with handlers.
+	// Render the chessboard with handlers.
 		<div className="chessboard-container">
 			<StatusRow
 				puzzle={puzzle}
@@ -491,6 +490,7 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 				isOwnPuzzle={isOwnPuzzle}
 				ownPuzzleInfoText={ownPuzzleInfoText}
 			/>
+
 			<div className= "board-wrapper">
 				<Chessboard
 					options={{
@@ -511,6 +511,7 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 						squareStyles: getSquareStyles(game, selectedSquare, lastMove, hintSquare, hoveredSquare), // Apply styles to squares
 					}}
 				/>
+
 				{feedbackMark && (
 					<div className="feedback-mark-container" style={getMarkPosition(feedbackMark.square)}>
 						<div className={`feedback-mark-${feedbackMark.type}`}>
@@ -518,16 +519,15 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 						</div>
 					</div>
 				)}
+
 				<PromotionChooser
 					pendingPromotion={pendingPromotion}
 					onSelect={completePromotion}
 					playerColor={playerColor}
 				/>
 			</div>
-
 		</div>
-
 	)
 })
-export default PuzzleBoard
 
+export default PuzzleBoard

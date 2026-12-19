@@ -1,7 +1,7 @@
 import { defaultPieces } from 'react-chessboard'
 
 // PromotionChooser component, renders promotion piece selection buttons
-export function PromotionChooser({ pendingPromotion, onSelect, playerColor }) {
+export const PromotionChooser = ({ pendingPromotion, onSelect, playerColor }) => {
 	if (!pendingPromotion) {
 		return null
 	}

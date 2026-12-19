@@ -1,7 +1,7 @@
 import './css/StatusRow.css'
 
 // Component display status, current turn, move feedback
-function StatusRow({ puzzle,
+const StatusRow = ({ puzzle,
 	game,
 	playerColor,
 	puzzleStatus,
@@ -13,7 +13,7 @@ function StatusRow({ puzzle,
 	ratingChange,
 	retryUsed,
 	isOwnPuzzle = false,
-	ownPuzzleInfoText }) {
+	ownPuzzleInfoText }) => {
 
 	const isSolved = puzzleStatus === 'solved'
 
@@ -80,4 +80,5 @@ function StatusRow({ puzzle,
 		</div>
 	)
 }
+
 export default StatusRow
