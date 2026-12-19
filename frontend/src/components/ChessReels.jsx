@@ -259,7 +259,7 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 
 				{isPuzzlesMenu && puzzleCleared && commentsOpen && (
 					<aside className="comments-panel">
-						<Comments puzzleId={currentPuzzle.puzzle?.id ?? currentPuzzle.id}/>
+						<Comments key={currentPuzzle.puzzle?.id ?? currentPuzzle.id} puzzleId={currentPuzzle.puzzle?.id ?? currentPuzzle.id}/>
 					</aside>
 				)}
 
