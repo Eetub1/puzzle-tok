@@ -76,7 +76,7 @@ export function usePuzzleReels({ menuOpen, handleNextPuzzle, handlePreviousPuzzl
 		}, 100)
 	}
 
-	return { 
+	return {
 		isPuzzlesMenu,
 		slideIndex,
 		transition,

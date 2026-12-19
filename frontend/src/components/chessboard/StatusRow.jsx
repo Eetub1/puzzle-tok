@@ -69,7 +69,7 @@ function StatusRow({ puzzle,
 					<span className={`puzzle-status-streak${streak > 13 ? '-ultrahigh' : streak > 8 ? '-high' : streak > 5 ? '-medium': '-low'}`}>{streak}🔥</span>
 				)}
 			</div>
-			
+
 			{handleRetry && !isSolved && attemptFailed && (
 				<button id="puzzle-retry-button" className='puzzle-retry-button' onClick={handleRetry} aria-label="Retry">↻ Retry</button>
 			)}

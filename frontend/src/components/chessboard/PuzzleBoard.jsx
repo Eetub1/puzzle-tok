@@ -505,7 +505,7 @@ const PuzzleBoard = forwardRef(function PuzzleBoard({
 						onPieceDrop,  // Handle piece drop events
 						onSquareClick, // Handle square click events
 						canDragPiece,  // Determine if piece can be dragged
-						dragActivationDistance : 8, 
+						dragActivationDistance : 8,
 						dropSquareStyle: {boxShadow: 'none'}, // Remove default style
 						numericNotationStyle: { fontSize: 'clamp(0.65rem, 3vw, 1.2rem)' }, // Font size for numeric notation
 						squareStyles: getSquareStyles(game, selectedSquare, lastMove, hintSquare, hoveredSquare), // Apply styles to squares
