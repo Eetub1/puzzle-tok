@@ -394,7 +394,7 @@ const Profile = ({ showMessage, handleLogout, handleMenuClick, puzzleQueue}) => 
 
 				</Card.Body>
 			</Card>
-		<Card id="credits-card">
+			<Card id="credits-card">
 				<Card.Header>
 					<h3>About &amp; Licenses</h3>
 				</Card.Header>

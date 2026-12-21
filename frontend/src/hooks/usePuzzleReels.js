@@ -1,6 +1,6 @@
 import { useState, useRef } from "react"
 
-export function usePuzzleReels({ menuOpen, handleNextPuzzle, handlePreviousPuzzle }) {
+export const usePuzzleReels = ({ menuOpen, handleNextPuzzle, handlePreviousPuzzle }) => {
 
 	const [slideIndex, setSlideIndex] = useState(1)
 	const [animating, setAnimating] = useState(false)
@@ -12,7 +12,7 @@ export function usePuzzleReels({ menuOpen, handleNextPuzzle, handlePreviousPuzzl
 
 
 	// Handle moving to next puzzle in queue
-	function goNext() {
+	const goNext = () => {
 		if (!isPuzzlesMenu || animating ) {
 			return
 		}
@@ -24,7 +24,7 @@ export function usePuzzleReels({ menuOpen, handleNextPuzzle, handlePreviousPuzzl
 	}
 
 	// Handle moving to previous puzzle in memory
-	function goPrev() {
+	const goPrev = () => {
 		if (!isPuzzlesMenu || animating ) {
 			return
 		}
@@ -36,7 +36,7 @@ export function usePuzzleReels({ menuOpen, handleNextPuzzle, handlePreviousPuzzl
 	}
 
 	// Handle transition end
-	function handleTrackTransitionEnd() {
+	const handleTrackTransitionEnd = () => {
 		if (!direction) {
 			return
 		}
@@ -53,7 +53,7 @@ export function usePuzzleReels({ menuOpen, handleNextPuzzle, handlePreviousPuzzl
 	}
 
 	// Handle wheel events for scrolling puzzles
-	function handleWheel(event) {
+	const handleWheel = event => {
 		if (lockRef.current || animating) {
 			releaseAfterSilence()
 			return
@@ -69,14 +69,14 @@ export function usePuzzleReels({ menuOpen, handleNextPuzzle, handlePreviousPuzzl
 	}
 
 	// Release lock after short timeout to allow new wheel events
-	function releaseAfterSilence() {
+	const releaseAfterSilence = () => {
 		clearTimeout(silenceTimeoutRef.current)
 		silenceTimeoutRef.current = setTimeout(() => {
 			lockRef.current = false
 		}, 100)
 	}
 
-	return { 
+	return {
 		isPuzzlesMenu,
 		slideIndex,
 		transition,

@@ -14,9 +14,7 @@ const Signup = ({ setMessage }) => {
 
 		try {
 			// Not doing anything useful with the user right now
-			const user = await signup({ username, email, password })
-			console.log(user)
-
+			await signup({ username, email, password })
 			setUsername("")
 			setPassword("")
 			navigate("/login")

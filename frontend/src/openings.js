@@ -1,4 +1,4 @@
-/* eslint-disable no-undef */
+
 
 export const openings = [ "Alekhine_Defense"
 	, "Amar_Opening"

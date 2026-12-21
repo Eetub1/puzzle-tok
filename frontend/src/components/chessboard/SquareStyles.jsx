@@ -1,5 +1,5 @@
 // Returns the CSS styles for each square based on game state.
-export function getSquareStyles(game, selectedSquare, lastMove, hintSquare, hoveredSquare) {
+export const getSquareStyles = (game, selectedSquare, lastMove, hintSquare, hoveredSquare) => {
 	const styles = {}
 	const history = game.history({ verbose: true })
 
@@ -59,7 +59,7 @@ export function getSquareStyles(game, selectedSquare, lastMove, hintSquare, hove
 	return styles
 }
 
-function addSquareStyles(styles, square, background) {
+const addSquareStyles = (styles, square, background) => {
 	if (styles[square]) {
 		styles[square] = {
 			background: `${background}, ${styles[square].background}`,

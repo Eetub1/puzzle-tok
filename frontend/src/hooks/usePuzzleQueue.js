@@ -2,11 +2,11 @@ import { useState } from "react"
 import { getBatch, getDaily, getPuzzleById } from "../services/puzzleService"
 import { getFailedPuzzles } from "../services/failedPuzzleService"
 
-function shuffle(puzzles) {
+const shuffle = (puzzles) => {
 	return [...puzzles].sort(() => Math.random() - 0.5)
 }
 
-export function usePuzzleQueue({ menuOpen, difficulty, color, failed, theme, opening, user_id }) {
+export const usePuzzleQueue = ({ menuOpen, difficulty, color, failed, theme, opening, user_id }) => {
 	const [puzzle, setPuzzle] = useState(null)
 	const [puzzleQueue, setPuzzleQueue] = useState([])
 	const [puzzleMemory, setPuzzleMemory] = useState([])
@@ -132,7 +132,7 @@ export function usePuzzleQueue({ menuOpen, difficulty, color, failed, theme, ope
 	onReactStateChange()
 
 	// Handle moving to next puzzle in queue
-	function handleNextPuzzle(savedState) {
+	const handleNextPuzzle = (savedState) => {
 		if (!puzzle || puzzleQueue.length === 0 || menuOpen !== "Puzzles") {
 			return
 		}
@@ -159,7 +159,7 @@ export function usePuzzleQueue({ menuOpen, difficulty, color, failed, theme, ope
 	}
 
 	// Handle moving to previous puzzle in memory
-	function handlePreviousPuzzle(savedState) {
+	const handlePreviousPuzzle = (savedState) => {
 		if (!puzzle || puzzleMemory.length === 0 || menuOpen !== "Puzzles") {
 			return
 		}
@@ -178,11 +178,11 @@ export function usePuzzleQueue({ menuOpen, difficulty, color, failed, theme, ope
 		setPuzzleMemory(puzzleMemory.slice(0, -1))
 	}
 
-	function saveDailyPuzzleState(savedState) {
+	const saveDailyPuzzleState = (savedState) => {
 		setDailyPuzzle(dailyPuzzle ? { ...dailyPuzzle, savedState } : dailyPuzzle)
 	}
 
-	function savePuzzleState(savedState) {
+	const savePuzzleState = (savedState) => {
 		setPuzzle(puzzle ? { ...puzzle, savedState } : puzzle)
 	}
 

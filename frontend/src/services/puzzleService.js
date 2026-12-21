@@ -71,4 +71,4 @@ const getPuzzleById = async (id, signal) => {
 	}
 }
 
-export {getNextPuzzle, getDaily, getBatch, getPuzzleById}
+export { getNextPuzzle, getDaily, getBatch, getPuzzleById }

@@ -10,41 +10,48 @@ import "./css/ChessReels.css"
 import FriendBar from "./FriendBar.jsx"
 import { usePuzzleReels } from "../hooks/usePuzzleReels.js"
 import { usePuzzleQueue } from "../hooks/usePuzzleQueue.js"
-import { getStreak, getOwnPuzzles } from "../services/userService.js"
+import { getStreak, getOwnPuzzles, getUserProfile } from "../services/userService.js"
 import { usePreference } from "../hooks/usePreference.js"
-import { getUserProfile } from "../services/userService.js"
-// import EvalBar from './chessboard/EvalBar.jsx'
 import Matches from "./Matches.jsx"
+
+
+const VIEW_SETTINGS = {
+	DailyPuzzle: { bottomBar: true, scrollControls: false, moveControls: true },
+	Puzzles: { bottomBar: true, scrollControls: true, moveControls: true },
+	OwnPuzzles: { bottomBar: true, scrollControls: false, moveControls: false },
+	Openings: { bottomBar: false, scrollControls: false, moveControls: true },
+	YourMatches: { bottomBar: false, scrollControls: false, moveControls: false },
+	Profile: { bottomBar: false, scrollControls: false, moveControls: false },
+}
+
+const DEFAULT_SETTINGS = { bottomBar: false, scrollControls: false, moveControls: false }
+
 
 const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 	const [menuOpen, setMenuOpen] = useState("DailyPuzzle")
 	const {difficulty, color, failed, theme, opening, setDifficulty, setColor, setFailed, setTheme, setOpening} = usePreference(user_id)
 	const puzzleQueue = usePuzzleQueue({menuOpen, difficulty, color, failed, theme, opening, user_id})
 	const {currentPuzzle, previousPuzzle, nextPuzzle, saveDailyPuzzleState, savePuzzleState} = puzzleQueue
-	const [showBottomBar, setShowBottomBar] = useState(true)
 	const [{ solved: puzzleSolved, failed: puzzleFailed }, setPuzzleResult] = useState({ solved: false, failed: false })
-	const [showScrollControls, setShowScrollControls] = useState(false)
-	const [showMoveControls, setShowMoveControls] = useState(true)
 	const [playerRating, setPlayerRating] = useState(null)
+	const viewSettings = VIEW_SETTINGS[menuOpen] ?? DEFAULT_SETTINGS
 	const [showFriendBar, setshowFriendBar] = useState(false)
 	const [ownPuzzlesView, setOwnPuzzlesView] = useState(null)
 	const [ownPuzzles, setOwnPuzzles] = useState(null)
 
 	const handleFriendPress = () => {
 		setshowFriendBar(!showFriendBar)
-		//console.log('show friend:', showFriendBar)
 	}
 
 	const [pressedPref, setPressedPref] = useState(false)
-
 	const boardRef = useRef(null)
 
 	// Functions to handle navigate between puzzle and saving puzzle state
-	function handleNextPuzzle() {
+	const handleNextPuzzle = () => {
 		puzzleQueue.handleNextPuzzle(boardRef.current?.getPuzzleState())
 	}
 
-	function handlePreviousPuzzle() {
+	const handlePreviousPuzzle = () => {
 		puzzleQueue.handlePreviousPuzzle(boardRef.current?.getPuzzleState())
 	}
 
@@ -56,7 +63,7 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 		// TODO: Create dedicated API endpoint to fetch only player rating
 	}, [])
 
-	async function handleEnded() {
+	const handleEnded = async () => {
 		try {
 			const [newStreak, profile] = await Promise.all([
 				getStreak(),
@@ -85,51 +92,15 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 		handleWheel,
 	} = usePuzzleReels({ menuOpen, handleNextPuzzle, handlePreviousPuzzle })
 
-	const handleMenuClick = (clickedOption) => {
+	const handleMenuClick = clickedOption => {
 		if (menuOpen === "DailyPuzzle" && clickedOption !== menuOpen) { // Save puzzle state when leaving Daily Puzzle menu
 			saveDailyPuzzleState(boardRef.current?.getPuzzleState())
 		}
 		if (menuOpen === "Puzzles" && clickedOption !== menuOpen) { // Save puzzle state when leaving Puzzles menu
 			savePuzzleState(boardRef.current?.getPuzzleState())
 		}
-		setMenuOpen(clickedOption)
 
-		switch (clickedOption) {
-			case "OwnPuzzles":
-				setShowBottomBar(true)
-				setShowScrollControls(false)
-				setShowMoveControls(false)
-				break
-			case "YourMatches":
-				setShowBottomBar(false)
-				setShowScrollControls(false)
-				setShowMoveControls(false)
-				break
-			case "Puzzles":
-				setShowBottomBar(true)
-				setShowScrollControls(true)
-				setShowMoveControls(true)
-				break
-			case "Openings":
-				setShowBottomBar(false)
-				setShowScrollControls(false)
-				setShowMoveControls(true)
-				break
-			case "DailyPuzzle":
-				setShowBottomBar(true)
-				setShowScrollControls(false)
-				setShowMoveControls(true)
-				break
-			case "Profile":
-				setShowBottomBar(false)
-				setShowScrollControls(false)
-				setShowMoveControls(false)
-				break
-			default:
-				setShowBottomBar(false)
-				setShowScrollControls(false)
-				setShowMoveControls(false)
-		}
+		setMenuOpen(clickedOption)
 	}
 
 	const handleOwnPuzzlesClick = async () => {
@@ -151,8 +122,7 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 	}
 
 	const swipeStart = useRef(null)
-
-	function handleTouchStart(event) {
+	const handleTouchStart = event => {
 		swipeStart.current = null
 
 		const square = event.target.closest('[data-square]')
@@ -169,7 +139,7 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 		swipeStart.current = { clientX, clientY }
 	}
 
-	function handleTouchEnd(event) {
+	const handleTouchEnd = event => {
 		const start = swipeStart.current
 		swipeStart.current = null
 		if (!start) return
@@ -206,7 +176,6 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 			showMessage(error.message, true)
 		}
 	}
-
 
 	const handleShowAllOwnPuzzlesClick = async () => {
 		if (ownPuzzlesView === "all") {
@@ -290,7 +259,7 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 
 				{isPuzzlesMenu && puzzleCleared && commentsOpen && (
 					<aside className="comments-panel">
-						<Comments puzzleId={currentPuzzle.puzzle?.id ?? currentPuzzle.id}/>
+						<Comments key={currentPuzzle.puzzle?.id ?? currentPuzzle.id} puzzleId={currentPuzzle.puzzle?.id ?? currentPuzzle.id}/>
 					</aside>
 				)}
 
@@ -300,14 +269,14 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 					</aside>
 				)}
 
-				{showScrollControls && <div className="scroll-controls">
+				{viewSettings.scrollControls && <div className="scroll-controls">
 					<button onClick={() => goPrev()} aria-label="Previous puzzle">▲</button>
 					<button onClick={() => goNext()} aria-label="Next puzzle">▼</button>
 				</div>}
 			</div>
 
 			<div className="bottom-bar">
-				{showBottomBar &&
+				{viewSettings.bottomBar &&
 				<div className="action-buttons">
 					{(isPuzzlesMenu || menuOpen === "DailyPuzzle") && currentPuzzle && (puzzleSolved || puzzleFailed) && (
 						<button className="puzzle-replay-btn" data-failed={puzzleFailed} onClick={() => boardRef.current?.handleRetry()}>
@@ -328,7 +297,7 @@ const ChessReels = ({ handleLogout, showMessage, user_id, username }) => {
 					)}
 				</div>}
 
-				{showMoveControls &&
+				{viewSettings.moveControls &&
 				<div className="step-controls">
 					<button onClick={() => boardRef?.current?.moveBack()} aria-label="Previous move">◀</button>
 					<button onClick={() => boardRef?.current?.moveForward()} aria-label="Next move">▶</button>

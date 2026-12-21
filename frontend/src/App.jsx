@@ -12,8 +12,6 @@ const App = () => {
 	const [user, setUser] = useState(() => JSON.parse(localStorage.getItem("puzzleTokUser")))
 	const [message, setMessage] = useState(null)
 
-	//console.log("User", user)
-
 	const handleLogout = () => {
 		logout()
 		setUser(null)

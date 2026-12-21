@@ -1,7 +1,7 @@
 import './css/StatusRow.css'
 
 // Component display status, current turn, move feedback
-function StatusRow({ puzzle,
+const StatusRow = ({ puzzle,
 	game,
 	playerColor,
 	puzzleStatus,
@@ -13,7 +13,7 @@ function StatusRow({ puzzle,
 	ratingChange,
 	retryUsed,
 	isOwnPuzzle = false,
-	ownPuzzleInfoText }) {
+	ownPuzzleInfoText }) => {
 
 	const isSolved = puzzleStatus === 'solved'
 
@@ -69,7 +69,7 @@ function StatusRow({ puzzle,
 					<span className={`puzzle-status-streak${streak > 13 ? '-ultrahigh' : streak > 8 ? '-high' : streak > 5 ? '-medium': '-low'}`}>{streak}🔥</span>
 				)}
 			</div>
-			
+
 			{handleRetry && !isSolved && attemptFailed && (
 				<button id="puzzle-retry-button" className='puzzle-retry-button' onClick={handleRetry} aria-label="Retry">↻ Retry</button>
 			)}
@@ -80,4 +80,5 @@ function StatusRow({ puzzle,
 		</div>
 	)
 }
+
 export default StatusRow

@@ -12,16 +12,11 @@ const Comments = ({ puzzleId }) => {
 	const [error, setError] = useState(null)
 	const [isOpen, setIsOpen] = useState(true)
 
-	// Reset isOpen whenever the puzzle changes so comments open up for new puzzles
-	useEffect(() => {
-		setIsOpen(true)
-	}, [puzzleId])
-
 	// Load the comments whenever the puzzle changes
 	useEffect(() => {
 		if (!puzzleId) return
 		let cancelled = false
-		setLoading(true)
+
 		getComments(puzzleId)
 			.then(data => {
 				if (!cancelled) {
@@ -35,12 +30,13 @@ const Comments = ({ puzzleId }) => {
 			.finally(() => {
 				if (!cancelled) setLoading(false)
 			})
+
 		return () => {
 			cancelled = true
 		}
 	}, [puzzleId])
 
-	async function handleSubmit(event) {
+	const handleSubmit = async event => {
 		event.preventDefault()
 		const body = text.trim()
 		if (!body) return
@@ -54,7 +50,7 @@ const Comments = ({ puzzleId }) => {
 		}
 	}
 
-	async function handleDelete(commentId) {
+	const handleDelete = async commentId => {
 		try {
 			await deleteComment(commentId)
 			setComments(prev => prev.filter(comment => comment.id !== commentId))
